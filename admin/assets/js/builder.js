@@ -1,4 +1,4 @@
-/* PT MBG Page Builder — inti editor (state, kanvas, drag & drop, panel pengaturan). */
+/* Solnovis Page Builder — inti editor (state, kanvas, drag & drop, panel pengaturan). */
 (function () {
 'use strict';
 const B = window.BUILDER, X = window.BX;

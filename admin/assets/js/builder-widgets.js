@@ -1,4 +1,4 @@
-/* PT MBG Page Builder — katalog widget, template section, dan CSS output. */
+/* Solnovis Page Builder — katalog widget, template section, dan CSS output. */
 (function () {
 'use strict';
 
@@ -197,13 +197,13 @@ reg('html', 'HTML Kustom', 'fa-code', 'Dasar',
   (s) => s.code, 'embed script shortcode');
 
 reg('map', 'Peta', 'fa-location-dot', 'Dasar',
-  { address: 'Jakarta, Indonesia', height: 360, zoom: 14 },
+  { address: 'Kayuringin Jaya, Kota Bekasi, Indonesia', height: 360, zoom: 14 },
   [F.text('address', 'Alamat / lokasi'), F.range('zoom', 'Zoom', 3, 20), F.num('height', 'Tinggi (px)', { tab: 's' })],
   (s) => `<div class="mbg-map"><iframe title="Peta" loading="lazy" style="height:${px(s.height)}" src="https://maps.google.com/maps?q=${encodeURIComponent(s.address)}&z=${s.zoom}&output=embed"></iframe></div>`, 'google maps lokasi');
 
 /* ---------- KARTU ---------- */
 reg('sechead', 'Judul Seksi', 'fa-heading', 'Kartu & Konten',
-  { label: 'Layanan Utama', title: 'Tiga Pilar Keunggulan Kami', desc: 'Solusi terintegrasi dari strategi hingga eksekusi — disesuaikan dengan kebutuhan organisasi Anda.', align: 'center', color: '', descColor: '' },
+  { label: 'Sourcing & Trading', title: 'Komoditas Indonesia untuk pasar Anda', desc: 'Sourcing rempah dan hasil pertanian sesuai spesifikasi serta kebutuhan pembeli.', align: 'center', color: '', descColor: '' },
   [F.text('label', 'Label kecil'), F.text('title', 'Judul'), F.area('desc', 'Deskripsi'), F.seg('align', 'Perataan', [['left', 'Kiri'], ['center', 'Tengah']], { tab: 's' }),
    F.color('color', 'Warna judul', { tab: 's' }), F.color('descColor', 'Warna deskripsi', { tab: 's' })],
   (s, x) => `<div class="section-header${s.align === 'center' ? ' center' : ''}" style="margin:0">`
@@ -213,16 +213,16 @@ reg('sechead', 'Judul Seksi', 'fa-heading', 'Kartu & Konten',
 
 const waLink = (num, msg) => `https://wa.me/${String(num).replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
 reg('service', 'Kartu Layanan', 'fa-layer-group', 'Kartu & Konten',
-  { icon: 'fas fa-code', title: 'IT Software', desc: 'Pengembangan aplikasi custom, sistem enterprise, API, dan produk digital dengan metodologi agile.', items: [{ t: 'Web & Mobile Application' }, { t: 'ERP / CRM / Custom System' }, { t: 'Cloud-native & Microservices' }], btn: 'Hubungi', wa: '6281313616756', accent: 'teal' },
+  { icon: 'fas fa-pepper-hot', title: 'Rempah Nusantara', desc: 'Sourcing rempah Indonesia sesuai spesifikasi dan kebutuhan pasar.', items: [{ t: 'Kayu manis, lada & cengkeh' }, { t: 'Pala, kapulaga & vanila' }, { t: 'Jahe & kunyit' }], btn: 'Tanyakan', wa: '6281229855776', accent: 'green' },
   [F.icon('icon', 'Ikon'), F.text('title', 'Judul'), F.area('desc', 'Deskripsi'), F.list('items', 'Daftar poin', [F.text('t', 'Teks')], { t: 'Poin baru' }),
    F.text('btn', 'Teks tombol (kosongkan untuk menyembunyikan)'), F.text('wa', 'Nomor WhatsApp tujuan', { hint: 'Format internasional tanpa +, mis. 62812…' }),
    F.sel('accent', 'Warna ikon', ACCENTS, { tab: 's' })],
   (s, x) => `<article class="service-card mbg-card-h mbg-a-${esc(s.accent)}"><div class="service-icon"><i class="${esc(s.icon)}"></i></div><h3${x.f('title')}>${esc(s.title)}</h3><p${x.f('desc')}>${esc(s.desc)}</p>`
     + ((s.items || []).length ? `<ul>${s.items.map(i => `<li>${esc(i.t)}</li>`).join('')}</ul>` : '')
-    + (s.btn ? `<a class="service-contact-button" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none" href="${esc(waLink(s.wa, 'Halo PT MBG, saya tertarik dengan layanan ' + s.title))}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> ${esc(s.btn)}</a>` : '') + '</article>', 'service card layanan');
+    + (s.btn ? `<a class="service-contact-button" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none" href="${esc(waLink(s.wa, 'Halo PT Solnovis Main Global, saya ingin menanyakan ' + s.title))}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> ${esc(s.btn)}</a>` : '') + '</article>', 'service card komoditas');
 
 reg('feature', 'Kotak Fitur', 'fa-square-check', 'Kartu & Konten',
-  { icon: 'fas fa-shield-halved', title: 'Keamanan & Kepatuhan', desc: 'Standar keamanan data, best practice, dan dokumentasi profesional di setiap deliverable.' },
+  { icon: 'fas fa-leaf', title: 'Pengadaan Bertanggung Jawab', desc: 'Membangun relasi pemasok dengan perhatian pada kualitas dan keberlanjutan.' },
   [F.icon('icon', 'Ikon'), F.text('title', 'Judul'), F.area('desc', 'Deskripsi')],
   (s, x) => `<div class="about-feature"><div class="icon"><i class="${esc(s.icon)}"></i></div><div><h4${x.f('title')}>${esc(s.title)}</h4><p${x.f('desc')}>${esc(s.desc)}</p></div></div>`, 'feature box fitur');
 
@@ -232,7 +232,7 @@ reg('iconbox', 'Kotak Ikon', 'fa-cube', 'Kartu & Konten',
   (s, x) => `<div class="service-card mbg-card-h mbg-a-${esc(s.accent)}" style="text-align:${esc(s.align)}"><div class="service-icon" style="${s.align === 'center' ? 'margin-inline:auto' : s.align === 'right' ? 'margin-left:auto' : ''}"><i class="${esc(s.icon)}"></i></div><h3${x.f('title')}>${esc(s.title)}</h3><p${x.f('desc')}>${esc(s.desc)}</p></div>`, 'icon box');
 
 reg('testimonial', 'Testimoni', 'fa-quote-right', 'Kartu & Konten',
-  { stars: 5, quote: 'Implementasi sistem custom berjalan mulus. Tim memahami kebutuhan operasional kami dan memberikan dokumentasi yang rapi.', name: 'Andi Rahman', role: 'CTO, Fintech Nusantara', avatar: '' },
+  { stars: 5, quote: 'Tambahkan kutipan mitra yang telah memberikan persetujuan untuk dipublikasikan.', name: 'Nama mitra', role: 'Jabatan, organisasi', avatar: '' },
   [F.range('stars', 'Bintang', 0, 5), F.area('quote', 'Kutipan'), F.text('name', 'Nama'), F.text('role', 'Jabatan, perusahaan'), F.img('avatar', 'Foto (opsional)')],
   (s, x) => {
     const ini = String(s.name || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -242,17 +242,17 @@ reg('testimonial', 'Testimoni', 'fa-quote-right', 'Kartu & Konten',
   }, 'testimonial review');
 
 reg('process', 'Langkah Proses', 'fa-list-ol', 'Kartu & Konten',
-  { num: '01', title: 'Discovery', desc: 'Memahami kebutuhan bisnis, stakeholder, dan constraint teknis melalui workshop & assessment.' },
+  { num: '01', title: 'Diskusi Kebutuhan', desc: 'Menyepakati komoditas, spesifikasi, volume, kemasan, dan pasar tujuan.' },
   [F.text('num', 'Nomor'), F.text('title', 'Judul'), F.area('desc', 'Deskripsi')],
   (s, x) => `<div class="process-step mbg-ps" data-n="${esc(s.num)}"><h4${x.f('title')}>${esc(s.title)}</h4><p${x.f('desc')}>${esc(s.desc)}</p></div>`, 'step langkah');
 
 reg('stat', 'Angka / Statistik', 'fa-chart-simple', 'Kartu & Konten',
-  { number: '120', suffix: '+', label: 'Proyek Selesai', color: '#0d9488', labelColor: '' },
+  { number: '9', suffix: '', label: 'Komoditas Pilihan', color: '#0d9488', labelColor: '' },
   [F.text('number', 'Angka'), F.text('suffix', 'Akhiran (mis. +, %, K)'), F.text('label', 'Label'), F.color('color', 'Warna angka', { tab: 's' }), F.color('labelColor', 'Warna label', { tab: 's' })],
   (s, x) => `<div class="mbg-stat"><strong style="color:${esc(s.color)}"><span${x.f('number')} style="display:inline;margin:0;opacity:1">${esc(s.number)}</span>${esc(s.suffix)}</strong><span${x.f('label')} style="${st({ color: s.labelColor })}">${esc(s.label)}</span></div>`, 'counter number');
 
 reg('pricing', 'Kartu Harga', 'fa-tags', 'Kartu & Konten',
-  { name: 'Profesional', price: 'Rp 2,5 jt', period: '/bulan', badge: 'Terpopuler', hl: true, items: [{ t: 'Hingga 10 pengguna' }, { t: 'Dukungan prioritas' }, { t: 'Laporan bulanan' }], btn: 'Pilih Paket', url: '#contact' },
+  { name: 'Sourcing sesuai kebutuhan', price: 'Penawaran sesuai permintaan', period: '', badge: 'Hubungi kami', hl: true, items: [{ t: 'Spesifikasi produk' }, { t: 'Volume & kemasan' }, { t: 'Pasar tujuan' }], btn: 'Minta Penawaran', url: '#contact' },
   [F.text('name', 'Nama paket'), F.text('price', 'Harga'), F.text('period', 'Periode'), F.sw('hl', 'Sorot paket ini'), F.text('badge', 'Lencana (jika disorot)'),
    F.list('items', 'Fitur', [F.text('t', 'Teks')], { t: 'Fitur baru' }), F.text('btn', 'Teks tombol'), F.url('url', 'Tautan tombol')],
   (s, x) => `<div class="mbg-price${s.hl ? ' hl' : ''}">${s.hl && s.badge ? `<span class="tag">${esc(s.badge)}</span>` : ''}<h3${x.f('name')}>${esc(s.name)}</h3><div class="amt"><span${x.f('price')}>${esc(s.price)}</span> <small>${esc(s.period)}</small></div>`
@@ -284,7 +284,7 @@ reg('accordion', 'Akordeon / FAQ', 'fa-list-check', 'Lanjutan',
   (s) => `<div class="mbg-acc">${(s.items || []).map((i, n) => `<details${s.open && n === 0 ? ' open' : ''}><summary>${esc(i.q)}</summary><p>${BR(i.a)}</p></details>`).join('')}</div>`, 'faq tanya jawab');
 
 reg('iconlist', 'Daftar Ikon', 'fa-list-ul', 'Lanjutan',
-  { items: [{ icon: 'fas fa-envelope', t: 'hello@vzytech.id' }, { icon: 'fas fa-phone', t: '+62 21 1234 5678' }, { icon: 'fas fa-location-dot', t: 'Jakarta, Indonesia' }], color: '' },
+  { items: [{ icon: 'fas fa-envelope', t: 'solnovis.mg@gmail.com' }, { icon: 'fas fa-phone', t: '+62 812 2985 5776' }, { icon: 'fas fa-location-dot', t: 'Bekasi, Indonesia' }], color: '' },
   [F.list('items', 'Item', [F.icon('icon', 'Ikon'), F.text('t', 'Teks')], { icon: 'fas fa-check', t: 'Item baru' }, { lbl: 't' }), F.color('color', 'Warna teks', { tab: 's' })],
   (s) => `<ul class="mbg-ilist" style="${st({ color: s.color })}">${(s.items || []).map(i => `<li><i class="${esc(i.icon)}"></i><span style="padding-top:4px">${esc(i.t)}</span></li>`).join('')}</ul>`, 'list kontak');
 
@@ -294,7 +294,7 @@ reg('social', 'Ikon Sosial', 'fa-share-nodes', 'Lanjutan',
   (s) => `<div class="mbg-social" style="justify-content:${{ left: 'flex-start', center: 'center', right: 'flex-end' }[s.align] || 'flex-start'}">${(s.items || []).map(i => `<a href="${esc(i.url)}" target="_blank" rel="noopener" aria-label="sosial"><i class="${esc(i.icon)}"></i></a>`).join('')}</div>`, 'social media');
 
 reg('waform', 'Form WhatsApp', 'fa-brands fa-whatsapp', 'Lanjutan',
-  { title: 'Kirim Pesan', desc: 'Isi form berikut dan Anda akan diarahkan ke WhatsApp kami.', num: '6281313616756', btn: 'Kirim via WhatsApp' },
+  { title: 'Tanyakan Komoditas', desc: 'Ceritakan produk, spesifikasi, volume, dan tujuan pasar yang Anda perlukan.', num: '6281229855776', btn: 'Kirim via WhatsApp' },
   [F.text('title', 'Judul'), F.area('desc', 'Deskripsi'), F.text('num', 'Nomor WhatsApp tujuan'), F.text('btn', 'Teks tombol')],
   (s) => {
     const js = `event.preventDefault();var f=this;window.open('https://wa.me/${String(s.num).replace(/\D/g, '')}?text='+encodeURIComponent('Halo, saya '+f.nama.value+'.\\n'+f.pesan.value),'_blank');`;
@@ -316,46 +316,46 @@ const equalCols = (n, mkw, s = {}) => Array.from({ length: n }, (_, i) => mk.col
 
 const TPL = [
   { key: 'hero', label: 'Hero', icon: 'fa-rocket', desc: 'Banner utama dengan gambar latar',
-    make: () => mk.sec({ bgImg: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80', overlay: '#0f172a', overlayOp: 72, padT: 150, padB: 130, minH: 560, color: '#fff', anchor: 'home' }, [
+    make: () => mk.sec({ bgImg: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1920&q=80', overlay: '#12392e', overlayOp: 72, padT: 150, padB: 130, minH: 560, color: '#fff', anchor: 'home' }, [
       mk.col(100, [
-        mk.w('heading', { text: 'Bangun Solusi Digital yang Menggerakkan Bisnis', tag: 'h1', size: 52, color: '#ffffff', lh: '1.15' }),
-        mk.w('text', { html: '<p>Kami merancang dan mengembangkan software enterprise, aplikasi web & mobile yang scalable, aman, dan siap bertumbuh bersama perusahaan Anda.</p>', size: 18, color: 'rgba(255,255,255,.85)' }),
+        mk.w('heading', { text: 'Bringing Nature’s Finest to the World', tag: 'h1', size: 52, color: '#ffffff', lh: '1.15' }),
+        mk.w('text', { html: '<p>PT Solnovis Main Global menghubungkan rempah dan hasil pertanian Indonesia dengan pasar domestik serta internasional.</p>', size: 18, color: 'rgba(255,255,255,.85)' }),
         mk.w('buttons', {}),
       ], { gap: 22 })]) },
   { key: 'about', label: 'Tentang Kami', icon: 'fa-circle-info', desc: 'Gambar + teks + 3 kotak fitur',
     make: () => mk.sec({ bg: '#ffffff', anchor: 'about' }, [
       mk.col(48, [mk.w('image', { height: 420, shadow: true, radius: 24 })]),
       mk.col(52, [
-        mk.w('sechead', { label: 'Tentang Kami', title: 'Mitra Teknologi untuk Pertumbuhan Berkelanjutan', desc: '', align: 'left' }),
-        mk.w('text', { html: '<p>PT MBG adalah perusahaan IT yang mengintegrasikan <strong>pengembangan software</strong>, <strong>konsultasi strategis</strong>, dan <strong>pendidikan digital</strong> dalam satu ekosistem.</p>' }),
+        mk.w('sechead', { label: 'Tentang Kami', title: 'Mitra Komoditas dari Indonesia', desc: '', align: 'left' }),
+        mk.w('text', { html: '<p>PT Solnovis Main Global adalah perusahaan sourcing dan trading yang menghubungkan <strong>rempah-rempah</strong> dan <strong>hasil pertanian Indonesia</strong> dengan pasar domestik serta internasional.</p>' }),
         mk.w('feature', {}),
-        mk.w('feature', { icon: 'fas fa-layer-group', title: 'Arsitektur Scalable', desc: 'Desain sistem yang siap scale-up seiring pertumbuhan bisnis dan beban pengguna.' }),
-        mk.w('feature', { icon: 'fas fa-users-gear', title: 'Tim Lintas Disiplin', desc: 'Engineer, konsultan, dan trainer berpengalaman industri untuk hasil end-to-end.' }),
+        mk.w('feature', { icon: 'fas fa-list-check', title: 'Mutu & Spesifikasi', desc: 'Menyelaraskan detail mutu dan kebutuhan produk sebelum penawaran.' }),
+        mk.w('feature', { icon: 'fas fa-globe', title: 'Jangkauan Pasar', desc: 'Melayani kebutuhan pasar domestik dan internasional.' }),
       ], { valign: 'center' })]) },
   { key: 'services', label: 'Layanan (3 kartu)', icon: 'fa-layer-group', desc: 'Judul + 3 kartu layanan',
     make: () => null }, // diisi di bawah
   { key: 'process', label: 'Proses Kerja (4 langkah)', icon: 'fa-list-ol', desc: '4 kartu langkah bernomor',
     make: () => mk.sec({ bg: '#ffffff', anchor: 'process' }, [
       mk.col(25, [mk.w('process', {})]),
-      mk.col(25, [mk.w('process', { num: '02', title: 'Strategy & Design', desc: 'Merancang solusi, arsitektur, dan prototipe yang selaras dengan tujuan organisasi.' })]),
-      mk.col(25, [mk.w('process', { num: '03', title: 'Build & Deliver', desc: 'Pengembangan iteratif, quality assurance, dan deployment dengan standar profesional.' })]),
-      mk.col(25, [mk.w('process', { num: '04', title: 'Grow & Support', desc: 'Monitoring, optimasi, training, dan continuous improvement pasca go-live.' })])]) },
-  { key: 'testimonials', label: 'Testimoni (3 kartu)', icon: 'fa-quote-right', desc: '3 kartu testimoni klien',
-    make: () => mk.sec({ bg: '#f0fdfa', anchor: 'testimonials' }, [
-      mk.col(33.3, [mk.w('testimonial', {})]),
-      mk.col(33.3, [mk.w('testimonial', { quote: 'Konsultasi cloud migration sangat membantu. Roadmap-nya jelas, risiko terpetakan, dan eksekusinya sesuai timeline.', name: 'Sari Wulandari', role: 'IT Director, Retail Prima' })]),
-      mk.col(33.3, [mk.w('testimonial', { quote: 'Pelatihan corporate untuk 80 engineer kami relevan dan praktik. Materi up-to-date dan instruktur sangat kompeten.', name: 'Budi Pratama', role: 'HRD Learning, TechCorp ID' })])]) },
+      mk.col(25, [mk.w('process', { num: '02', title: 'Sourcing & Penawaran', desc: 'Memeriksa kemungkinan pasokan dan menyiapkan penawaran sesuai spesifikasi.' })]),
+      mk.col(25, [mk.w('process', { num: '03', title: 'Persiapan Pesanan', desc: 'Menyelaraskan pemeriksaan produk, pengemasan, dan dokumen yang diperlukan.' })]),
+      mk.col(25, [mk.w('process', { num: '04', title: 'Koordinasi Pengiriman', desc: 'Merencanakan serah terima dan logistik berdasarkan kesepakatan transaksi.' })])]) },
+  { key: 'testimonials', label: 'Komitmen (3 kartu)', icon: 'fa-handshake', desc: 'Tiga prinsip kemitraan',
+    make: () => mk.sec({ bg: '#f7f5ed', anchor: 'testimonials' }, [
+      mk.col(33.3, [mk.w('feature', { icon: 'fas fa-link', title: 'Sumber Tepercaya', desc: 'Membangun relasi dengan pemasok yang memahami asal dan karakter komoditas.' })]),
+      mk.col(33.3, [mk.w('feature', { icon: 'fas fa-list-check', title: 'Komunikasi Terbuka', desc: 'Menyepakati spesifikasi, dokumen, pengemasan, dan jadwal sejak awal.' })]),
+      mk.col(33.3, [mk.w('feature', { icon: 'fas fa-leaf', title: 'Kemitraan Berkelanjutan', desc: 'Mengutamakan kerja sama jangka panjang dan praktik bisnis yang bertanggung jawab.' })])]) },
   { key: 'stats', label: 'Statistik (4 angka)', icon: 'fa-chart-simple', desc: 'Strip angka pada latar gelap',
     make: () => mk.sec({ bg: '#0f172a', color: '#fff', padT: 56, padB: 56 }, [
       mk.col(25, [mk.w('stat', { color: '#5eead4', labelColor: 'rgba(255,255,255,.8)' })]),
-      mk.col(25, [mk.w('stat', { number: '48', label: 'Klien Puas', color: '#5eead4', labelColor: 'rgba(255,255,255,.8)' })]),
-      mk.col(25, [mk.w('stat', { number: '12', suffix: '', label: 'Tahun Pengalaman', color: '#5eead4', labelColor: 'rgba(255,255,255,.8)' })]),
-      mk.col(25, [mk.w('stat', { number: '99', suffix: '%', label: 'Tingkat Retensi', color: '#5eead4', labelColor: 'rgba(255,255,255,.8)' })])]) },
-  { key: 'pricing', label: 'Harga (3 paket)', icon: 'fa-tags', desc: '3 kartu paket harga',
+      mk.col(25, [mk.w('stat', { number: '2', label: 'Fokus Produk', color: '#5eead4', labelColor: 'rgba(255,255,255,.8)' })]),
+      mk.col(25, [mk.w('stat', { number: '2', suffix: '', label: 'Jenis Pasar', color: '#5eead4', labelColor: 'rgba(255,255,255,.8)' })]),
+      mk.col(25, [mk.w('stat', { number: '4', suffix: '', label: 'Tahap Sourcing', color: '#5eead4', labelColor: 'rgba(255,255,255,.8)' })])]) },
+  { key: 'pricing', label: 'Penawaran (3 kartu)', icon: 'fa-tags', desc: 'Kartu informasi dan penawaran sourcing',
     make: () => mk.sec({ bg: '#ffffff' }, [
-      mk.col(33.3, [mk.w('pricing', { name: 'Starter', price: 'Rp 1 jt', hl: false, items: [{ t: 'Hingga 3 pengguna' }, { t: 'Dukungan email' }] })]),
-      mk.col(33.3, [mk.w('pricing', {})]),
-      mk.col(33.3, [mk.w('pricing', { name: 'Enterprise', price: 'Hubungi Kami', period: '', hl: false, items: [{ t: 'Pengguna tak terbatas' }, { t: 'SLA khusus' }, { t: 'Account manager' }] })])]) },
+      mk.col(33.3, [mk.w('pricing', { name: 'Permintaan Produk', price: 'Tanyakan penawaran', period: '', hl: false, items: [{ t: 'Spesifikasi komoditas' }, { t: 'Estimasi volume' }] })]),
+      mk.col(33.3, [mk.w('pricing', { name: 'Kemitraan Sourcing', price: 'Tanyakan penawaran', period: '', items: [{ t: 'Konfirmasi ketersediaan' }, { t: 'Pembahasan mutu' }] })]),
+      mk.col(33.3, [mk.w('pricing', { name: 'Kemitraan Pasokan', price: 'Hubungi Kami', period: '', hl: false, items: [{ t: 'Diskusi spesifikasi' }, { t: 'Ketersediaan dikonfirmasi' }, { t: 'Koordinasi pengiriman' }] })])]) },
   { key: 'team', label: 'Tim (4 anggota)', icon: 'fa-user-tie', desc: '4 kartu anggota tim',
     make: () => mk.sec({ bg: '#ffffff' }, equalCols(4, () => [mk.w('team', {})])) },
   { key: 'faq', label: 'FAQ', icon: 'fa-circle-question', desc: 'Judul + akordeon',
@@ -376,8 +376,8 @@ const TPL = [
 TPL.find(t => t.key === 'services').make = () => {
   const s = mk.sec({ bg: '#f0fdfa', anchor: 'services', padB: 70 }, [
     mk.col(33.3, [mk.w('service', {})]),
-    mk.col(33.3, [mk.w('service', { icon: 'fas fa-chart-line', title: 'IT Consultant', desc: 'Pendampingan strategis untuk transformasi digital, optimasi infrastruktur, dan tata kelola TI.', items: [{ t: 'Digital Transformation Roadmap' }, { t: 'IT Audit & Assessment' }, { t: 'Cloud Migration Strategy' }], accent: 'green' })]),
-    mk.col(33.3, [mk.w('service', { icon: 'fas fa-graduation-cap', title: 'Pendidikan Digital', desc: 'Program pelatihan dan kurikulum untuk membangun kompetensi teknis yang relevan dengan industri.', items: [{ t: 'Corporate IT Training' }, { t: 'Bootcamp Coding & Data' }, { t: 'Sertifikasi & Mentoring' }], accent: 'blue' })])]);
+    mk.col(33.3, [mk.w('service', { icon: 'fas fa-seedling', title: 'Hasil Pertanian', desc: 'Sourcing biji-bijian, buah, sayur, dan umbi sesuai ketersediaan serta kebutuhan pembeli.', items: [{ t: 'Biji-bijian & pangan' }, { t: 'Buah dan sayuran' }, { t: 'Umbi-umbian' }], accent: 'green' })]),
+    mk.col(33.3, [mk.w('service', { icon: 'fas fa-ship', title: 'Perdagangan & Logistik', desc: 'Koordinasi kebutuhan perdagangan, pengemasan, dokumen, dan pengiriman sesuai kesepakatan.', items: [{ t: 'Kebutuhan pasar domestik' }, { t: 'Permintaan internasional' }, { t: 'Koordinasi pengiriman' }], accent: 'blue' })])]);
   return [mk.sec({ bg: '#f0fdfa', anchor: 'services', padB: 0 }, [mk.col(100, [mk.w('sechead', {})])]), Object.assign(s, { s: { ...s.s, anchor: '', padT: 40 } })];
 };
 
@@ -390,9 +390,9 @@ const withHead = (key, head) => {
   t.make = () => { const body = orig(); const hs = mk.sec({ bg: body.s.bg, padB: 0, anchor: body.s.anchor }, [mk.col(100, [mk.w('sechead', head)])]); body.s.anchor = ''; body.s.padT = 40; return [hs, body]; };
 };
 withHead('process', { label: 'Cara Kerja', title: 'Proses yang Transparan & Terukur', desc: 'Setiap engagement mengikuti kerangka kerja yang jelas agar kualitas dan komunikasi tetap terkendali.' });
-withHead('testimonials', { label: 'Testimoni', title: 'Dipercaya Organisasi yang Bertumbuh', desc: 'Beberapa masukan dari mitra yang telah bekerja sama dengan tim kami.' });
-withHead('pricing', { label: 'Paket', title: 'Pilih Paket yang Sesuai', desc: 'Harga transparan, tanpa biaya tersembunyi.' });
-withHead('team', { label: 'Tim', title: 'Orang-orang di Balik PT MBG', desc: '' });
+withHead('testimonials', { label: 'Kemitraan', title: 'Perdagangan yang dibangun di atas kepercayaan', desc: 'Komunikasi terbuka dan pengadaan yang bertanggung jawab di setiap kerja sama.' });
+withHead('pricing', { label: 'Penawaran', title: 'Sourcing sesuai kebutuhan', desc: 'Hubungi kami untuk membahas spesifikasi, volume, dan tujuan pasar.' });
+withHead('team', { label: 'Tim', title: 'Tim PT Solnovis Main Global', desc: '' });
 
 window.BX = { WD, TPL, LAYOUTS, OUT_CSS, F, mk, esc, st, px, uid, clone, btnCls };
 })();

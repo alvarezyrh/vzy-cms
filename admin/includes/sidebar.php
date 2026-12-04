@@ -1,7 +1,7 @@
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
-        <div class="sidebar-logo"><img src="/public/assets/brand/mbg-mark.svg" alt="Logo PT MBG" width="42" height="42"></div>
-        <div class="sidebar-brand">PT <span>MBG</span></div>
+        <div class="sidebar-logo"><img src="/public/assets/brand/solnovis-logo.png" alt="PT Solnovis Main Global" width="96" height="54"></div>
+        <div class="sidebar-brand">GLOBAL<br><span>COMMODITIES</span></div>
     </div>
     <nav class="sidebar-nav">
         <div class="nav-section">

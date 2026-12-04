@@ -8,7 +8,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     if(!verifyCsrf($_POST['csrf_token']??'')){flash('error','Invalid CSRF');redirect('menus.php');}
     $act=$_POST['form_action']??'';
     if($act==='navigation_settings'){
-        setSetting('nav_brand',trim($_POST['nav_brand']??'PT MBG'));
+        setSetting('nav_brand',trim($_POST['nav_brand']??'SOLNOVIS'));
         setSetting('nav_cta_label',trim($_POST['nav_cta_label']??'Hubungi Kami'));
         setSetting('nav_cta_url',trim($_POST['nav_cta_url']??'#contact'));
         syncWebsiteNavigation();
@@ -40,8 +40,8 @@ include __DIR__.'/includes/header.php';
 <div class="card" style="grid-column:1/-1"><div class="card-header"><h2 class="card-title">Pengaturan Navigation Website</h2></div>
 <div class="card-body"><form method="POST"><?=csrfField()?><input type="hidden" name="form_action" value="navigation_settings">
 <div class="form-row">
-<div class="form-group"><label class="form-label">Logo</label><div style="display:flex;align-items:center;gap:12px;min-height:44px"><img src="/public/assets/brand/mbg-mark.svg" alt="Logo PT MBG" width="40" height="40" style="border-radius:11px"><span class="form-hint" style="margin:0">Logo dipasang otomatis dari <code>public/assets/brand/</code>. Ganti file SVG di sana untuk memperbarui logo di seluruh website.</span></div></div>
-<div class="form-group"><label class="form-label">Nama Brand</label><input type="text" name="nav_brand" class="form-control" value="<?=e(getSetting('nav_brand','PT MBG'))?>"></div>
+<div class="form-group"><label class="form-label">Logo</label><div style="display:flex;align-items:center;gap:12px;min-height:84px"><img src="/public/assets/brand/solnovis-logo.png" alt="PT Solnovis Main Global" width="150" height="84" style="object-fit:contain;background:#fff;border-radius:8px;padding:4px"><span class="form-hint" style="margin:0">Logo Solnovis digunakan pada navigasi dan footer website.</span></div></div>
+<div class="form-group"><label class="form-label">Nama Brand</label><input type="text" name="nav_brand" class="form-control" value="<?=e(getSetting('nav_brand','SOLNOVIS'))?>"></div>
 </div>
 <div class="form-row">
 <div class="form-group"><label class="form-label">Label Tombol CTA</label><input type="text" name="nav_cta_label" class="form-control" value="<?=e(getSetting('nav_cta_label','Hubungi Kami'))?>"></div>

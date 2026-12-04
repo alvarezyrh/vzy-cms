@@ -218,17 +218,16 @@ function publicPageUrl(array $page): string {
         : '/' . rawurlencode($page['slug'] ?? '') . '.php';
 }
 
-// Brand logo (simbol PT MBG) used in every navbar/footer.
+// Full Solnovis wordmark used in the shared public navigation and footer.
 function brandMarkHtml(): string {
-    return '<img class="nav-logo-mark" src="/public/assets/brand/mbg-mark.svg" alt="" width="40" height="40">';
+    return '<img class="nav-logo-mark" src="/public/assets/brand/solnovis-logo.png" alt="PT Solnovis Main Global" width="112" height="62">';
 }
 
 function brandFaviconTags(): string {
-    return '<link rel="icon" type="image/svg+xml" href="/public/assets/brand/favicon.svg">' . "\n";
+    return '<link rel="icon" type="image/png" href="/public/assets/brand/solnovis-symbol.png">' . "\n";
 }
 
 function publicCatalogNavigation(): string {
-    $brand = getSetting('nav_brand', 'PT MBG');
     $ctaLabel = getSetting('nav_cta_label', 'Hubungi Kami');
     $ctaUrl = getSetting('nav_cta_url', '#contact');
     if (str_starts_with($ctaUrl, '#')) $ctaUrl = '/public/home/index.html' . $ctaUrl;
@@ -248,7 +247,7 @@ function publicCatalogNavigation(): string {
     $links .= '<a href="' . e($ctaUrl) . '" class="nav-cta">' . e($ctaLabel) . '</a>';
 
     return '<div class="nav-wrap"><nav class="nav" aria-label="Navigasi utama">'
-        . '<a href="/public/home/" class="nav-logo">' . brandMarkHtml() . e($brand) . '</a>'
+        . '<a href="/public/home/" class="nav-logo" aria-label="PT Solnovis Main Global, beranda">' . brandMarkHtml() . '</a>'
         . '<div class="nav-links" id="navLinks">' . $links . '</div>'
         . '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>'
         . '</nav></div>'
@@ -256,16 +255,15 @@ function publicCatalogNavigation(): string {
 }
 
 function publicCatalogFooter(): string {
-    $brand = getSetting('nav_brand', 'PT MBG');
-    $whatsappNumber = '6281313616756';
+    $whatsappNumber = '6281229855776';
 
     return '<footer class="footer"><div class="container"><div class="footer-grid">'
-        . '<div class="footer-brand"><a href="/public/home/" class="nav-logo">' . brandMarkHtml() . e($brand) . '</a>'
-        . '<p>Mitra teknologi untuk solusi software, konsultasi IT, dan kebutuhan produk digital bisnis Anda.</p></div>'
-        . '<div><h4>Navigasi</h4><ul><li><a href="/public/home/index.html#about">Tentang Kami</a></li><li><a href="/public/home/index.html#services">Layanan</a></li><li><a href="/public/pages/produk.html">Katalog Produk</a></li><li><a href="/public/pages/blog.html">Blog</a></li></ul></div>'
-        . '<div><h4>Produk</h4><ul><li><a href="/public/pages/produk.html">Windows 11</a></li><li><a href="/public/pages/produk.html">Kaspersky Antivirus</a></li><li><a href="/public/pages/produk.html">Google Cloud &amp; Microsoft 365</a></li></ul></div>'
-        . '<div><h4>Kontak</h4><ul><li><a href="mailto:hello@vzytech.id">hello@vzytech.id</a></li><li><a href="https://wa.me/' . e($whatsappNumber) . '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li>Jakarta, Indonesia</li></ul></div>'
-        . '</div><div class="footer-bottom"><span>&copy; ' . date('Y') . ' PT MBG. All rights reserved.</span></div></div></footer>';
+        . '<div class="footer-brand"><a href="/public/home/" class="nav-logo" aria-label="PT Solnovis Main Global, beranda">' . brandMarkHtml() . '</a>'
+        . '<p>Bringing Nature’s Finest to the World. Mitra sourcing dan trading komoditas dari Indonesia.</p></div>'
+        . '<div><h4>Jelajahi</h4><ul><li><a href="/tentang.php">Tentang Solnovis</a></li><li><a href="/produk.php">Komoditas</a></li><li><a href="/proses.php">Proses perdagangan</a></li><li><a href="/blog.php">Blog</a></li></ul></div>'
+        . '<div><h4>Komoditas</h4><ul><li><a href="/produk.php#spices">Rempah-rempah</a></li><li><a href="/produk.php#agriculture">Hasil pertanian</a></li><li><a href="/kontak.php">Diskusikan kebutuhan</a></li></ul></div>'
+        . '<div><h4>Kontak</h4><ul><li><a href="/kontak.php">Halaman kontak</a></li><li><a href="mailto:solnovis.mg@gmail.com">solnovis.mg@gmail.com</a></li><li><a href="https://wa.me/' . e($whatsappNumber) . '" target="_blank" rel="noopener noreferrer">+62 812 2985 5776</a></li><li>Bekasi, Indonesia</li></ul></div>'
+        . '</div><div class="footer-bottom"><span>&copy; PT Solnovis Main Global</span><span>From Indonesia to the World</span></div></div></footer>';
 }
 
 function syncPageToPublic(array $page): bool {
@@ -338,7 +336,7 @@ function productImageUrlForPage(string $image): string {
 function renderProductCatalog(): string {
     $products = findWhere('products', fn($product) => ($product['status'] ?? '') === 'published');
     usort($products, fn($a, $b) => strcmp($b['created_at'] ?? '', $a['created_at'] ?? ''));
-    $whatsappNumber = '6281313616756';
+    $whatsappNumber = '6281229855776';
 
     $html = '<style>'
         . '.catalog-page{padding-top:0;background:var(--off-white)}'
@@ -379,7 +377,7 @@ function renderProductCatalog(): string {
         . '.cms-product-empty{grid-column:1/-1;color:var(--muted);padding:28px;border:1px dashed var(--border);border-radius:var(--radius-sm);text-align:center}'
         . '.cms-order-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.45);z-index:1000;padding:20px}'
         . '.cms-order-modal.is-open{display:flex}'
-        . '.cms-order-modal-panel{position:relative;width:min(100%,480px);background:linear-gradient(180deg,#ffffff,#f8fafc);border:1px solid rgba(148,163,184,.25);border-radius:22px;padding:24px;box-shadow:0 28px 70px rgba(15,23,42,.2)}'
+        . '.cms-order-modal-panel{position:relative;width:min(100%,480px);background:rgba(255,255,255,.78);border:0;border-radius:var(--card-radius);padding:24px;box-shadow:0 28px 70px rgba(15,23,42,.24);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}'
         . '.cms-order-modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#e2e8f0;color:#0f172a;font-size:1.5rem;cursor:pointer;line-height:1}'
         . '.cms-order-form{display:grid;gap:16px}'
         . '.cms-order-form h3{margin:0 0 8px;font-size:1.45rem;color:#0f172a}'
@@ -391,9 +389,9 @@ function renderProductCatalog(): string {
         . '.cms-order-form .btn-submit{border:0;border-radius:12px;background:linear-gradient(135deg,var(--turquoise),#2dd4bf);color:#fff;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 12px 24px rgba(13,148,136,.2)}'
         . '@media(max-width:600px){.cms-product-catalog{padding:128px 0 64px}.cms-product-info{padding:18px}.cms-order-modal-panel{padding:20px}}'
         . '</style><section class="section cms-product-catalog"><div class="container">'
-        . '<header class="section-header center"><div class="section-label">Solusi Digital</div>'
-        . '<h1 class="section-title">Katalog Produk</h1>'
-        . '<p class="section-desc">Temukan produk dan layanan digital yang tepat untuk kebutuhan Anda.</p></header>';
+        . '<header class="section-header center"><div class="section-label">Komoditas Indonesia</div>'
+        . '<h1 class="section-title">Katalog Komoditas</h1>'
+        . '<p class="section-desc">Jelajahi rempah dan hasil pertanian. Ketersediaan, spesifikasi, dan volume dikonfirmasi untuk setiap permintaan.</p></header>';
 
     if (!$products) return $html . '<p class="cms-product-empty">Produk belum tersedia.</p></div></section>';
 
@@ -412,14 +410,14 @@ function renderProductCatalog(): string {
             $html .= '<p class="cms-product-description">' . nl2br(e((string)$product['description'])) . '</p>';
         }
         $html .= '<div class="cms-product-order">'
-            . '<span class="cms-product-order-label">Jumlah pesanan</span>'
+            . '<span class="cms-product-order-label">Estimasi volume</span>'
             . '<div class="cms-product-order-row">'
             . '<div class="cms-qty">'
             . '<button class="cms-qty-btn" type="button" data-step="-1" aria-label="Kurangi jumlah ' . $name . '">&minus;</button>'
             . '<input class="cms-product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Jumlah pesanan ' . $name . '">'
             . '<button class="cms-qty-btn" type="button" data-step="1" aria-label="Tambah jumlah ' . $name . '">+</button>'
             . '</div>'
-            . '<button class="cms-product-order-link" type="button" data-product="' . $name . '"><i class="fab fa-whatsapp" aria-hidden="true"></i>Pesan</button>'
+            . '<button class="cms-product-order-link" type="button" data-product="' . $name . '"><i class="fab fa-whatsapp" aria-hidden="true"></i>Minta Penawaran</button>'
             . '</div></div>';
         $html .= '</div></article>';
     }
@@ -428,15 +426,15 @@ function renderProductCatalog(): string {
         . '<div class="cms-order-modal-panel" role="dialog" aria-modal="true" aria-labelledby="cmsOrderModalTitle">'
         . '<button type="button" class="cms-order-modal-close" aria-label="Tutup">&times;</button>'
         . '<form class="cms-order-form">'
-        . '<h3 id="cmsOrderModalTitle">Pesan Produk</h3>'
-        . '<div class="field"><label for="cmsOrderProduct">Produk</label><input id="cmsOrderProduct" name="product" type="text" readonly></div>'
-        . '<div class="field"><label for="cmsOrderQuantity">Jumlah</label><input id="cmsOrderQuantity" name="quantity" type="number" min="1" step="1" value="1" required></div>'
+        . '<h3 id="cmsOrderModalTitle">Minta Penawaran</h3>'
+        . '<div class="field"><label for="cmsOrderProduct">Komoditas</label><input id="cmsOrderProduct" name="product" type="text" readonly></div>'
+        . '<div class="field"><label for="cmsOrderQuantity">Estimasi volume</label><input id="cmsOrderQuantity" name="quantity" type="number" min="0.01" step="any" value="1" required></div>'
         . '<div class="field"><label for="cmsOrderName">Nama Anda</label><input id="cmsOrderName" name="name" type="text" placeholder="Masukkan nama" required></div>'
         . '<div class="field"><label for="cmsOrderPhone">WhatsApp / Nomor HP</label><input id="cmsOrderPhone" name="phone" type="tel" placeholder="08xxxxxxxxxx" required></div>'
         . '<div class="field"><label for="cmsOrderNotes">Catatan (opsional)</label><textarea id="cmsOrderNotes" name="notes" placeholder="Tulis catatan tambahan..."></textarea></div>'
-        . '<div class="submit-row"><button type="submit" class="btn-submit">Kirim ke WhatsApp</button></div>'
+        . '<div class="submit-row"><button type="submit" class="btn-submit">Kirim pertanyaan ke WhatsApp</button></div>'
         . '</form></div></div>'
-        . '<script>(function(){var modal=document.getElementById("cmsOrderModal");var form=modal?modal.querySelector(".cms-order-form"):null;var productInput=modal?modal.querySelector("input[name=\"product\"]"):null;var quantityInput=modal?modal.querySelector("input[name=\"quantity\"]"):null;var nameInput=modal?modal.querySelector("input[name=\"name\"]"):null;var phoneInput=modal?modal.querySelector("input[name=\"phone\"]"):null;var notesInput=modal?modal.querySelector("textarea[name=\"notes\"]"):null;var whatsappNumber="' . e($whatsappNumber) . '";function closeModal(){if(!modal)return;modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");}document.querySelectorAll(".cms-qty-btn").forEach(function(btn){btn.addEventListener("click",function(){var input=btn.parentNode.querySelector(".cms-product-quantity");var next=(parseInt(input.value,10)||1)+parseInt(btn.dataset.step,10);input.value=Math.max(1,next);});});document.querySelectorAll(".cms-product-order-link").forEach(function(link){link.addEventListener("click",function(){if(!modal||!productInput||!quantityInput||!nameInput||!phoneInput)return;var quantity=Math.max(1,parseInt(link.closest(".cms-product-order").querySelector(".cms-product-quantity").value,10)||1);productInput.value=link.dataset.product||"Produk";quantityInput.value=quantity;nameInput.value="";phoneInput.value="";if(notesInput){notesInput.value="";}modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");setTimeout(function(){nameInput.focus();},50);});});modal&&modal.querySelector(".cms-order-modal-close")&&modal.querySelector(".cms-order-modal-close").addEventListener("click",closeModal);modal&&modal.addEventListener("click",function(event){if(event.target===modal){closeModal();}});form&&form.addEventListener("submit",function(event){event.preventDefault();var product=(productInput.value||"Produk").trim();var quantity=Math.max(1,parseInt(quantityInput.value||"1",10)||1);var name=(nameInput.value||"").trim();var phone=(phoneInput.value||"").trim();var notes=(notesInput?notesInput.value:" ").trim();var message=["Halo, saya ingin memesan *"+product+"* sebanyak "+quantity+".","Nama: "+name,"WhatsApp: "+phone,notes?"Catatan: "+notes:""];window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message.filter(Boolean).join("\n")),"_blank","noopener,noreferrer");closeModal();});})();</script>';
+        . '<script>(function(){var modal=document.getElementById("cmsOrderModal");var form=modal?modal.querySelector(".cms-order-form"):null;var productInput=modal?modal.querySelector("input[name=\"product\"]"):null;var quantityInput=modal?modal.querySelector("input[name=\"quantity\"]"):null;var nameInput=modal?modal.querySelector("input[name=\"name\"]"):null;var phoneInput=modal?modal.querySelector("input[name=\"phone\"]"):null;var notesInput=modal?modal.querySelector("textarea[name=\"notes\"]"):null;var whatsappNumber="' . e($whatsappNumber) . '";function closeModal(){if(!modal)return;modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");}document.querySelectorAll(".cms-qty-btn").forEach(function(btn){btn.addEventListener("click",function(){var input=btn.parentNode.querySelector(".cms-product-quantity");var next=(parseFloat(input.value)||1)+parseFloat(btn.dataset.step);input.value=Math.max(0.01,next);});});document.querySelectorAll(".cms-product-order-link").forEach(function(link){link.addEventListener("click",function(){if(!modal||!productInput||!quantityInput||!nameInput||!phoneInput)return;var quantity=Math.max(0.01,parseFloat(link.closest(".cms-product-order").querySelector(".cms-product-quantity").value)||1);productInput.value=link.dataset.product||"Komoditas";quantityInput.value=quantity;nameInput.value="";phoneInput.value="";if(notesInput){notesInput.value="";}modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");setTimeout(function(){nameInput.focus();},50);});});modal&&modal.querySelector(".cms-order-modal-close")&&modal.querySelector(".cms-order-modal-close").addEventListener("click",closeModal);modal&&modal.addEventListener("click",function(event){if(event.target===modal){closeModal();}});form&&form.addEventListener("submit",function(event){event.preventDefault();var product=(productInput.value||"Komoditas").trim();var quantity=Math.max(0.01,parseFloat(quantityInput.value||"1")||1);var name=(nameInput.value||"").trim();var phone=(phoneInput.value||"").trim();var notes=(notesInput?notesInput.value:" ").trim();var message=["Halo PT Solnovis Main Global, saya ingin meminta penawaran untuk *"+product+"*.","Estimasi volume: "+quantity,"Nama: "+name,"WhatsApp: "+phone,notes?"Catatan: "+notes:""];window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message.filter(Boolean).join("\n")),"_blank","noopener,noreferrer");closeModal();});})();</script>';
     return $html . '</div></section>';
 }
 
@@ -547,6 +545,21 @@ function blogStyles(): string {
         . '.article-related h2{margin:0 0 20px;font-size:1.35rem;color:var(--slate)}'
         . '.article-related .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}'
         . '@media(max-width:620px){.article-body{padding:24px 20px;font-size:1rem}.article-related .blog-grid{grid-template-columns:1fr}}'
+        . '.blog-card{border-radius:0;background:var(--paper);border:1px solid var(--line);box-shadow:none;padding:24px;color:var(--ink)}'
+        . '.blog-card:hover{box-shadow:var(--shadow)}'
+        . '.blog-card>span{padding:0;background:none;color:var(--leaf);font-size:.7rem;letter-spacing:.12em}'
+        . '.blog-card h2,.blog-card p{color:var(--forest)}'
+        . '.blog-card p{color:var(--muted)}'
+        . '.blog-card strong{color:var(--forest)}'
+        . '.article-wrap{width:min(100%,790px);padding:30px 0}'
+        . '.article-back{color:var(--leaf)}'
+        . '.article-header h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.8rem);color:var(--forest)}'
+        . '.article-lead{color:var(--muted)}'
+        . '.article-body{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--muted);font-size:1rem}'
+        . '.article-body h2,.article-body h3,.article-body strong{color:var(--forest)}'
+        . '.article-body li::marker{color:var(--gold)}'
+        . '.article-category,.blog-category{background:var(--cream);color:var(--leaf)}'
+        . '.article-related h2{color:var(--forest)}'
         . '</style>';
 }
 
@@ -635,26 +648,20 @@ function socialShareScript(): string {
 
 function renderBlogCard(array $post): string {
     $title = e((string)($post['title'] ?? ''));
-    $image = productImageUrlForPage((string)($post['featured_image'] ?? ''));
-    $html = '<a class="blog-card" href="' . e(postPublicUrl($post)) . '">';
-    if ($image !== '') $html .= '<img class="blog-card-image" src="' . e($image) . '" alt="' . $title . '" loading="lazy">';
-    $html .= '<div class="blog-card-body">'
-        . '<div class="blog-meta"><span class="blog-category">' . e(postCategoryName($post)) . '</span>'
-        . '<span><i class="far fa-calendar"></i>' . e(formatDateId($post['published_at'] ?? $post['created_at'] ?? '')) . '</span>'
-        . '<span><i class="far fa-clock"></i>' . postReadingMinutes($post) . ' menit baca</span></div>'
+    return '<a class="blog-card" href="' . e(postPublicUrl($post)) . '">'
+        . '<span>' . e(postCategoryName($post)) . '</span>'
         . '<h2>' . $title . '</h2>'
         . '<p>' . e(postExcerpt($post)) . '</p>'
-        . '<span class="blog-read-more">Baca selengkapnya<i class="fas fa-arrow-right"></i></span>'
-        . '</div></a>';
-    return $html;
+        . '<strong>Baca artikel <span aria-hidden="true">&rarr;</span></strong>'
+        . '</a>';
 }
 
 function renderBlogList(): string {
     $posts = publishedPosts();
-    $html = blogStyles() . '<section class="section blog-section"><div class="container">'
-        . '<header class="section-header center"><div class="section-label">Wawasan Digital</div>'
-        . '<h1 class="section-title">Blog</h1>'
-        . '<p class="section-desc">Artikel seputar teknologi, keamanan digital, dan peluang bisnis untuk membantu Anda melangkah di era digital.</p></header>'
+    $html = blogStyles() . '<section class="page-section"><div class="container">'
+        . '<header class="section-heading"><span class="eyebrow">Wawasan Solnovis</span>'
+        . '<h1>Catatan tentang hasil bumi dan perdagangan.</h1>'
+        . '<p>Enam artikel tentang komoditas pertanian Indonesia, penanganan mutu, potensi rempah dan perkebunan, serta persiapan perdagangan lintas negara.</p></header>'
         . '<div class="blog-grid">';
     if (!$posts) $html .= '<p class="blog-empty">Belum ada artikel.</p>';
     foreach ($posts as $post) $html .= renderBlogCard($post);
@@ -667,7 +674,7 @@ function renderBlogPostPage(array $post): string {
     $seoDescription = trim((string)($post['seo_description'] ?? '')) ?: postExcerpt($post, 155);
     $image = productImageUrlForPage((string)($post['featured_image'] ?? ''));
     $lead = trim((string)($post['excerpt'] ?? ''));
-    $brand = getSetting('nav_brand', 'PT MBG');
+    $brand = getSetting('nav_brand', 'SOLNOVIS');
 
     $tagsHtml = '';
     foreach (postTagNames($post) as $tag) $tagsHtml .= '<span>#' . e($tag) . '</span>';
@@ -706,8 +713,8 @@ function renderBlogPostPage(array $post): string {
         . "<link rel=\"stylesheet\" href=\"../home/css/style.css\">\n"
         . blogStyles() . ($needsShareAssets ? socialShareStyles() : '') . "\n</head>\n<body class=\"catalog-page\">\n"
         . publicCatalogNavigation() . "\n"
-        . '<main class="section blog-section"><div class="container"><article class="article-wrap">'
-        . '<a class="article-back" href="/public/pages/blog.html"><i class="fas fa-arrow-left"></i>Kembali ke Blog</a>'
+        . '<main class="article-section"><div class="container"><article class="article-wrap">'
+        . '<a class="article-back" href="/blog.php"><i class="fas fa-arrow-left"></i>Kembali ke Blog</a>'
         . '<header class="article-header">'
         . '<span class="blog-category">' . e(postCategoryName($post)) . '</span>'
         . '<h1>' . e($title) . '</h1>'
@@ -760,7 +767,7 @@ function syncPageMenuItem(array $page): void {
     foreach (findWhere('menu_items', fn($item) => ($item['type'] ?? '') === 'page'
         && (int)($item['object_id'] ?? 0) === (int)($page['id'] ?? 0)) as $item) {
         update('menu_items', (int)$item['id'], [
-            'title' => $page['title'] ?? '',
+            'title' => ($page['slug'] ?? '') === 'home' ? 'Beranda' : ($page['title'] ?? ''),
             'url' => publicPageUrl($page),
         ]);
     }
@@ -773,15 +780,15 @@ function ensureHomePageMenu(): void {
         $homeId = insert('pages', [
             'title' => 'Home',
             'slug' => 'home',
-            'content' => '<p>Homepage utama PT MBG.</p>',
+            'content' => '<p>PT Solnovis Main Global menghubungkan hasil bumi Indonesia dengan pasar domestik dan internasional.</p>',
             'custom_css' => '',
             'custom_js' => '',
             'status' => 'published',
             'is_frontpage' => 1,
             'author_id' => 1,
-            'seo_title' => 'PT MBG — Software · Consultant · Education',
-            'seo_description' => 'PT MBG — Solusi IT Software, IT Consultant, dan Pendidikan Digital.',
-            'seo_keywords' => 'IT software, IT consultant, pendidikan digital',
+            'seo_title' => 'PT Solnovis Main Global | From Indonesia to the World',
+            'seo_description' => 'Mitra sourcing dan perdagangan global untuk rempah-rempah serta hasil pertanian Indonesia.',
+            'seo_keywords' => 'Solnovis, ekspor rempah Indonesia, hasil pertanian, global commodities',
             'created_at' => $now,
             'updated_at' => $now,
         ]);
@@ -798,19 +805,33 @@ function ensureHomePageMenu(): void {
 
     $homeItem = findOne('menu_items', fn($item) => (int)($item['menu_id'] ?? 0) === $menuId
         && (($item['type'] ?? '') === 'page' && (int)($item['object_id'] ?? 0) === (int)$home['id']
-            || ($item['url'] ?? '') === '/public/home/'));
+            || in_array(($item['url'] ?? ''), ['/', '/index.php', '/public/home/'], true)));
     if (!$homeItem) {
         $items = findWhere('menu_items', fn($item) => (int)($item['menu_id'] ?? 0) === $menuId);
         foreach ($items as $item) update('menu_items', (int)$item['id'], ['order_num' => (int)($item['order_num'] ?? 0) + 1]);
         insert('menu_items', [
             'menu_id' => $menuId,
             'parent_id' => 0,
-            'title' => 'Home',
-            'url' => '/public/home/',
+            'title' => 'Beranda',
+            'url' => '/index.php',
             'type' => 'page',
             'object_id' => (int)$home['id'],
             'order_num' => 1,
             'target' => '_self',
+        ]);
+    } else {
+        if ((int)($homeItem['order_num'] ?? 0) !== 1) {
+            foreach (findWhere('menu_items', fn($item) => (int)($item['menu_id'] ?? 0) === $menuId
+                && (int)($item['id'] ?? 0) !== (int)$homeItem['id']) as $item) {
+                update('menu_items', (int)$item['id'], [
+                    'order_num' => (int)($item['order_num'] ?? 0) + 1,
+                ]);
+            }
+        }
+        update('menu_items', (int)$homeItem['id'], [
+            'title' => 'Beranda',
+            'url' => '/index.php',
+            'order_num' => 1,
         ]);
     }
 }
@@ -822,10 +843,9 @@ function syncWebsiteNavigation(): void {
     $html = file_get_contents($path);
     if ($html === false) return;
 
-    $brand = getSetting('nav_brand', 'PT MBG');
     $ctaLabel = getSetting('nav_cta_label', 'Hubungi Kami');
     $ctaUrl = getSetting('nav_cta_url', '#contact');
-    $brandHtml = brandMarkHtml() . "\n        " . e($brand);
+    $brandHtml = brandMarkHtml();
 
     $menus = loadData('menus');
     $menu = $menus[0] ?? null;
@@ -860,10 +880,11 @@ function seedWebsiteNavigation(): void {
     if (!$menu) return;
     $menuId = (int)$menu['id'];
     $defaults = [
-        ['title' => 'Tentang', 'url' => '#about'],
-        ['title' => 'Layanan', 'url' => '#services'],
-        ['title' => 'Proses', 'url' => '#process'],
-        ['title' => 'Klien', 'url' => '#testimonials'],
+        ['title' => 'Tentang', 'url' => '/tentang.php'],
+        ['title' => 'Komoditas', 'url' => '/produk.php'],
+        ['title' => 'Proses', 'url' => '/proses.php'],
+        ['title' => 'Blog', 'url' => '/blog.php'],
+        ['title' => 'Kontak', 'url' => '/kontak.php'],
     ];
     $items = findWhere('menu_items', fn($item) => (int)($item['menu_id'] ?? 0) === $menuId);
     $order = empty($items) ? 0 : max(array_map(fn($item) => (int)($item['order_num'] ?? 0), $items));

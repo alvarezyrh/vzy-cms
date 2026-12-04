@@ -2,8 +2,8 @@
     {
         "menu_id": 1,
         "parent_id": 0,
-        "title": "Home",
-        "url": "\/public\/home\/",
+        "title": "Beranda",
+        "url": "/index.php",
         "type": "page",
         "object_id": 1,
         "order_num": 1,
@@ -14,7 +14,7 @@
         "menu_id": 1,
         "parent_id": 0,
         "title": "Tentang",
-        "url": "#about",
+        "url": "/tentang.php",
         "type": "custom",
         "object_id": null,
         "order_num": 2,
@@ -24,10 +24,10 @@
     {
         "menu_id": 1,
         "parent_id": 0,
-        "title": "Layanan",
-        "url": "#services",
-        "type": "custom",
-        "object_id": null,
+        "title": "Komoditas",
+        "url": "/produk.php",
+        "type": "page",
+        "object_id": 2,
         "order_num": 3,
         "target": "_self",
         "id": 3
@@ -36,7 +36,7 @@
         "menu_id": 1,
         "parent_id": 0,
         "title": "Proses",
-        "url": "#process",
+        "url": "/proses.php",
         "type": "custom",
         "object_id": null,
         "order_num": 4,
@@ -46,10 +46,10 @@
     {
         "menu_id": 1,
         "parent_id": 0,
-        "title": "Klien",
-        "url": "#testimonials",
-        "type": "custom",
-        "object_id": null,
+        "title": "Blog",
+        "url": "/blog.php",
+        "type": "page",
+        "object_id": 3,
         "order_num": 5,
         "target": "_self",
         "id": 5
@@ -57,23 +57,12 @@
     {
         "menu_id": 1,
         "parent_id": 0,
-        "title": "Produk",
-        "url": "\/public\/pages\/produk.html",
+        "title": "Kontak",
+        "url": "/kontak.php",
         "type": "page",
-        "object_id": 2,
+        "object_id": 6,
         "order_num": 6,
         "target": "_self",
         "id": 6
-    },
-    {
-        "menu_id": 1,
-        "parent_id": 0,
-        "title": "Blog",
-        "url": "\/public\/pages\/blog.html",
-        "type": "page",
-        "object_id": 3,
-        "order_num": 7,
-        "target": "_self",
-        "id": 7
     }
 ]

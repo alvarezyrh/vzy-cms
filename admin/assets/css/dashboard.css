@@ -88,23 +88,27 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .sidebar-logo {
-    width: 42px;
-    height: 42px;
+    width: 96px;
+    height: 54px;
     flex-shrink: 0;
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    padding: 2px;
+    border-radius: 8px;
+    background: #ffffff;
 }
 
 .sidebar-logo img {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: contain;
 }
 
 .sidebar-brand {
-    font-size: 18px;
+    font-size: 11px;
     font-weight: 700;
     color: #ffffff;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
     text-shadow: 0 1px 2px rgba(0,0,0,0.35);
 }
 

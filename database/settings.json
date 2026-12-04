@@ -2,19 +2,19 @@
     {
         "id": 1,
         "setting_key": "site_name",
-        "setting_value": "MBGCMS",
+        "setting_value": "PT Solnovis Main Global",
         "updated_at": "2026-11-05 16:08:55"
     },
     {
         "id": 2,
         "setting_key": "site_tagline",
-        "setting_value": "Powered by Genta",
+        "setting_value": "Bringing Nature's Finest to the World",
         "updated_at": "2026-11-05 16:08:55"
     },
     {
         "id": 3,
         "setting_key": "site_url",
-        "setting_value": "https:\/\/doni.qreativeplay.id",
+        "setting_value": "",
         "updated_at": "2026-11-05 16:08:55"
     },
     {
@@ -64,5 +64,23 @@
         "setting_key": "social_share_label",
         "setting_value": "Bagikan artikel ini",
         "updated_at": "2026-11-05 16:04:53"
+    },
+    {
+        "id": 12,
+        "setting_key": "nav_brand",
+        "setting_value": "SOLNOVIS",
+        "updated_at": "2026-12-02 12:00:00"
+    },
+    {
+        "id": 13,
+        "setting_key": "nav_cta_label",
+        "setting_value": "Hubungi Kami",
+        "updated_at": "2026-12-02 12:00:00"
+    },
+    {
+        "id": 14,
+        "setting_key": "nav_cta_url",
+        "setting_value": "mailto:solnovis.mg@gmail.com",
+        "updated_at": "2026-12-02 12:00:00"
     }
 ]

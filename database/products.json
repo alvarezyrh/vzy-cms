@@ -1,50 +1,101 @@
 [
     {
         "id": 1,
-        "name": "Windows 11",
-        "description": "Sistem operasi desktop Microsoft untuk produktivitas, keamanan, dan pengalaman kerja modern. Edisi dan persyaratan perangkat dapat disesuaikan dengan kebutuhan.",
-        "price": "700000",
-        "image": "\/public\/pages\/img\/products\/windows-11.svg",
+        "name": "Kayu Manis",
+        "description": "Rempah untuk kebutuhan perdagangan dan pengolahan pangan. Jenis, ukuran, kemasan, serta ketersediaan dikonfirmasi untuk setiap permintaan.",
+        "price": "",
+        "image": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80",
         "status": "published",
         "created_at": "2026-10-24 22:27:03",
-        "updated_at": "2026-11-05 15:46:56",
-        "sku": "WINDOW-0001",
-        "stock": 8
+        "updated_at": "2026-12-02 12:00:00",
+        "sku": "CINNAM-0001"
     },
     {
         "id": 2,
-        "name": "Kaspersky Antivirus",
-        "description": "Solusi keamanan untuk membantu melindungi perangkat dari malware, phishing, dan ancaman digital. Pilihan paket dan jumlah perangkat mengikuti kebutuhan.",
-        "price": "10000000",
-        "image": "\/public\/pages\/img\/products\/kaspersky-antivirus.svg",
+        "name": "Lada",
+        "description": "Lada hitam maupun putih untuk kebutuhan pangan. Mutu, kadar air, kebersihan, dan kemasan ditetapkan sesuai spesifikasi pembeli.",
+        "price": "",
+        "image": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80",
         "status": "published",
         "created_at": "2026-10-24 22:27:03",
-        "updated_at": "2026-11-05 15:47:18",
-        "sku": "KASPER-0002",
-        "stock": 11
+        "updated_at": "2026-12-02 12:00:00",
+        "sku": "PEPPER-0002"
     },
     {
         "id": 3,
-        "name": "Google Cloud",
-        "description": "Layanan cloud untuk komputasi, penyimpanan, database, dan pengembangan aplikasi. Konsultasikan kebutuhan dan estimasi penggunaan untuk menentukan solusi yang sesuai.",
-        "price": "2000000",
-        "image": "\/public\/pages\/img\/products\/google-cloud.svg",
+        "name": "Cengkeh dan Pala",
+        "description": "Rempah utuh untuk pasar dan pengolahan. Ketersediaan dan persyaratan produk dikonfirmasi sebelum penawaran.",
+        "price": "",
+        "image": "https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=900&q=80",
         "status": "published",
         "created_at": "2026-10-24 22:27:03",
-        "updated_at": "2026-11-05 15:47:33",
-        "sku": "GOOGLE-0003",
-        "stock": 4
+        "updated_at": "2026-12-02 12:00:00",
+        "sku": "CLOVE-0003"
     },
     {
         "id": 4,
-        "name": "Microsoft 365 (Office 365)",
-        "description": "Aplikasi produktivitas Office dan layanan cloud untuk bekerja serta berkolaborasi. Pilihan aplikasi dan paket bergantung pada kebutuhan pengguna atau organisasi.",
-        "price": "400000",
-        "image": "\/public\/pages\/img\/products\/microsoft-365.svg",
+        "name": "Jahe dan Kunyit",
+        "description": "Komoditas rimpang untuk penggunaan pangan dan perdagangan. Bentuk produk, penanganan, serta pasokan dibahas sesuai tujuan.",
+        "price": "",
+        "image": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=900&q=80",
         "status": "published",
         "created_at": "2026-10-24 22:27:03",
-        "updated_at": "2026-11-05 15:47:47",
-        "sku": "MICROS-0004",
-        "stock": 100
+        "updated_at": "2026-12-02 12:00:00",
+        "sku": "GINGER-0004"
+    },
+    {
+        "id": 5,
+        "name": "Kapulaga",
+        "description": "Kapulaga untuk kebutuhan rempah dan olahan. Detail mutu, bentuk, volume, dan kemasan dapat disesuaikan.",
+        "price": "",
+        "image": "https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=900&q=80",
+        "status": "published",
+        "created_at": "2026-10-24 22:27:03",
+        "updated_at": "2026-12-02 12:00:00",
+        "sku": "CARDAM-0005"
+    },
+    {
+        "id": 6,
+        "name": "Vanila",
+        "description": "Produk vanila untuk kebutuhan pembeli dan pengolah. Bentuk, spesifikasi, serta ketersediaan dikonfirmasi berdasarkan permintaan.",
+        "price": "",
+        "image": "https://images.unsplash.com/photo-1599909533730-f9d5a48f1b18?auto=format&fit=crop&w=900&q=80",
+        "status": "published",
+        "created_at": "2026-10-24 22:27:03",
+        "updated_at": "2026-12-02 12:00:00",
+        "sku": "VANILL-0006"
+    },
+    {
+        "id": 7,
+        "name": "Biji-bijian",
+        "description": "Pilihan komoditas biji-bijian untuk kebutuhan pangan dan perdagangan. Varietas dan kriteria mutu dikonfirmasi per permintaan.",
+        "price": "",
+        "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=80",
+        "status": "published",
+        "created_at": "2026-10-24 22:27:03",
+        "updated_at": "2026-12-02 12:00:00",
+        "sku": "GRAINS-0007"
+    },
+    {
+        "id": 8,
+        "name": "Buah dan Sayuran",
+        "description": "Hasil hortikultura sesuai musim, penanganan pascapanen, dan tujuan pasar yang dibicarakan bersama.",
+        "price": "",
+        "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80",
+        "status": "published",
+        "created_at": "2026-10-24 22:27:03",
+        "updated_at": "2026-12-02 12:00:00",
+        "sku": "PRODUC-0008"
+    },
+    {
+        "id": 9,
+        "name": "Umbi-umbian",
+        "description": "Komoditas umbi untuk kebutuhan pembeli dan pengolahan. Bentuk, volume, mutu, dan kemasan dibahas sebelum transaksi.",
+        "price": "",
+        "image": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80",
+        "status": "published",
+        "created_at": "2026-10-24 22:27:03",
+        "updated_at": "2026-12-02 12:00:00",
+        "sku": "TUBERS-0009"
     }
 ]
