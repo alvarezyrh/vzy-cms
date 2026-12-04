@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/bash -c 'set -e; DEPLOYPATH="$HOME/public_html"; /bin/mkdir -p "$DEPLOYPATH"; /bin/cp -R admin config includes "$DEPLOYPATH/"; /bin/mkdir -p "$DEPLOYPATH/database" "$DEPLOYPATH/uploads" "$DEPLOYPATH/public/home" "$DEPLOYPATH/public/pages" "$DEPLOYPATH/public/blog"; /bin/cp -Rn database/. "$DEPLOYPATH/database/"; /bin/cp -Rn public/home/. "$DEPLOYPATH/public/home/"; /bin/cp -Rn public/pages/. "$DEPLOYPATH/public/pages/"; /bin/cp -Rn public/blog/. "$DEPLOYPATH/public/blog/"; /bin/cp -R public/index.php public/assets "$DEPLOYPATH/public/"; /bin/cp -f index.php .htaccess "$DEPLOYPATH/"'

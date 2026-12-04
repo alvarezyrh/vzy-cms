@@ -50,6 +50,12 @@ Pastikan sertifikat SSL sudah aktif sebelum memasang aturan HTTPS tersebut. Peng
 
 ## Instalasi di shared hosting
 
+### Deploy melalui Git Version Control cPanel
+
+File `.cpanel.yml` men-deploy aplikasi ke `~/public_html`. Jika document root domain berbeda, ubah `DEPLOYPATH` di file tersebut sebelum deploy. Commit dan push `.cpanel.yml` bersama perubahan aplikasi, lalu gunakan **Update from Remote** dan **Deploy HEAD Commit** di cPanel. Repository yang dikelola cPanel harus bersih—tidak boleh memiliki perubahan lokal yang belum di-commit.
+
+Deploy menyalin kode aplikasi dan aset. File JSON, upload, serta halaman hasil generate hanya disalin jika belum ada di server, sehingga data production tidak tertimpa saat deploy berikutnya. Untuk instalasi pertama, pastikan branch yang di-deploy berisi data awal yang memang ingin digunakan. Setelah deploy, atur izin tulis folder sesuai langkah di bawah.
+
 ### 1. Siapkan file aplikasi
 
 Unggah seluruh folder dan file aplikasi ke document root domain `solnovis.co.id`, misalnya `public_html` atau folder khusus yang dipetakan langsung sebagai root domain. `index.php`, `.htaccess`, `admin/`, `config/`, `database/`, `includes/`, dan `public/` harus berada di tingkat yang sama.
