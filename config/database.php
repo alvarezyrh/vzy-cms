@@ -16,7 +16,7 @@ function loadData(string $table): array {
 
 function saveData(string $table, array $data): void {
     if (!is_dir(DATA_DIR)) mkdir(DATA_DIR, 0755, true);
-    file_put_contents(dataPath($table), json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    file_put_contents(dataPath($table), json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 }
 
 function nextId(string $table): int {

@@ -873,11 +873,15 @@ function ensureHomePageMenu(): void {
                 ]);
             }
         }
-        update('menu_items', (int)$homeItem['id'], [
-            'title' => 'Beranda',
-            'url' => '/',
-            'order_num' => 1,
-        ]);
+        if (($homeItem['title'] ?? '') !== 'Beranda'
+            || ($homeItem['url'] ?? '') !== '/'
+            || (int)($homeItem['order_num'] ?? 0) !== 1) {
+            update('menu_items', (int)$homeItem['id'], [
+                'title' => 'Beranda',
+                'url' => '/',
+                'order_num' => 1,
+            ]);
+        }
     }
 }
 
@@ -903,19 +907,21 @@ function syncWebsiteNavigation(): void {
     }
     $links .= '<a href="' . e($ctaUrl) . '" class="nav-cta">' . e($ctaLabel) . '</a>';
 
-    $html = preg_replace(
+    $updated = preg_replace(
         '/<!-- CMS_NAV_BRAND_START -->.*?<!-- CMS_NAV_BRAND_END -->/s',
         '<!-- CMS_NAV_BRAND_START -->' . $brandHtml . '<!-- CMS_NAV_BRAND_END -->',
         $html,
         1
     );
-    $html = preg_replace(
+    $updated = preg_replace(
         '/<!-- CMS_NAV_LINKS_START -->.*?<!-- CMS_NAV_LINKS_END -->/s',
         '<!-- CMS_NAV_LINKS_START -->' . "\n        " . $links . "\n        " . '<!-- CMS_NAV_LINKS_END -->',
-        $html,
+        $updated ?? $html,
         1
     );
-    file_put_contents($path, $html, LOCK_EX);
+    if ($updated !== null && $updated !== $html) {
+        file_put_contents($path, $updated, LOCK_EX);
+    }
 }
 
 function seedWebsiteNavigation(): void {
