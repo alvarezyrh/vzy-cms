@@ -12,7 +12,7 @@ $dirs = ['database', 'uploads', 'public/pages', 'public/blog', 'public/home'];
 $ok = true;
 
 echo "<pre style='font-family:monospace;padding:20px;line-height:1.6'>";
-echo "PT MBG CMS — Pemeriksa Izin Folder\n==================================\n\n";
+echo "PT Solnovis Main Global CMS — Pemeriksa Izin Folder\n==================================================\n\n";
 echo 'PHP ' . PHP_VERSION . (version_compare(PHP_VERSION, '8.1.0', '>=') ? '  [OK]' : '  [FAIL] butuh PHP 8.1 atau lebih baru') . "\n";
 if (version_compare(PHP_VERSION, '8.1.0', '<')) $ok = false;
 foreach (['json', 'mbstring', 'fileinfo', 'session'] as $ext) {

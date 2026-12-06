@@ -7,7 +7,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     if(!verifyCsrf($_POST['csrf_token']??'')){flash('error','Invalid CSRF');redirect('pages.php');}
     $title=trim($_POST['title']??'');$slug=uniqueSlug('pages',trim($_POST['slug']??'')?:slugify($title),(int)($_POST['id']??0));
     $content=$_POST['content']??'';$custom_css=$_POST['custom_css']??'';$custom_js=$_POST['custom_js']??'';
-    $status=$_POST['status']??'draft';$is_frontpage=isset($_POST['is_frontpage'])?1:0;
+    $status=$_POST['status']??'draft';$is_frontpage=isset($_POST['is_frontpage'])?1:0;$site_chrome=isset($_POST['site_chrome'])?1:0;
     $seo_title=trim($_POST['seo_title']??'');$seo_description=trim($_POST['seo_description']??'');$seo_keywords=trim($_POST['seo_keywords']??'');
     $page_id=(int)($_POST['id']??0);
     $oldPage=$page_id?findById('pages',$page_id):null;
@@ -16,13 +16,13 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     $now=date('Y-m-d H:i:s');
     if($page_id){
         update('pages',$page_id,['title'=>$title,'slug'=>$slug,'content'=>$content,'custom_css'=>$custom_css,'custom_js'=>$custom_js,
-            'status'=>$status,'is_frontpage'=>$is_frontpage,'seo_title'=>$seo_title,'seo_description'=>$seo_description,'seo_keywords'=>$seo_keywords,'updated_at'=>$now]);
+            'status'=>$status,'is_frontpage'=>$is_frontpage,'site_chrome'=>$site_chrome,'seo_title'=>$seo_title,'seo_description'=>$seo_description,'seo_keywords'=>$seo_keywords,'updated_at'=>$now]);
         flash('success','Page diperbarui.');
         if($oldPage && ($oldPage['slug']??'')!==$slug) removePageFromPublic($oldPage['slug']);
         $savedPage=findById('pages',$page_id);
     } else {
         $newPageId=insert('pages',['title'=>$title,'slug'=>$slug,'content'=>$content,'custom_css'=>$custom_css,'custom_js'=>$custom_js,
-            'status'=>$status,'is_frontpage'=>$is_frontpage,'author_id'=>$user['id'],'seo_title'=>$seo_title,
+            'status'=>$status,'is_frontpage'=>$is_frontpage,'site_chrome'=>$site_chrome,'author_id'=>$user['id'],'seo_title'=>$seo_title,
             'seo_description'=>$seo_description,'seo_keywords'=>$seo_keywords,'created_at'=>$now,'updated_at'=>$now]);
         flash('success','Page dibuat.');
         $savedPage=findById('pages',$newPageId);
@@ -55,7 +55,7 @@ if($action==='edit'&&$id){$page=findById('pages',$id);if(!$page){flash('error','
 </div>
 <div id="tab-content" class="tab-content active"><div class="form-group"><label class="form-label">HTML Content</label>
 <textarea name="content" class="code-editor" rows="16"><?=e($page['content']??'')?></textarea>
-<div class="form-hint">Full HTML untuk page ini. Untuk menampilkan katalog produk, sisipkan shortcode <code>[product_catalog]</code> pada posisi yang diinginkan.</div></div></div>
+<div class="form-hint">Full HTML untuk page ini. Gunakan shortcode <code>[product_catalog]</code> untuk katalog komoditas atau <code>[blog_posts]</code> untuk daftar artikel blog.</div></div></div>
 <div id="tab-css" class="tab-content"><div class="form-group"><label class="form-label">Custom CSS</label>
 <textarea name="custom_css" class="code-editor" rows="14"><?=e($page['custom_css']??'')?></textarea></div></div>
 <div id="tab-js" class="tab-content"><div class="form-group"><label class="form-label">Custom JavaScript</label>
@@ -71,10 +71,13 @@ if($action==='edit'&&$id){$page=findById('pages',$id);if(!$page){flash('error','
 <option value="draft" <?=($page['status']??'')==='draft'?'selected':''?>>Draft</option>
 <option value="published" <?=($page['status']??'')==='published'?'selected':''?>>Published</option>
 </select></div>
-<div class="form-group"><label class="form-label">Frontpage</label>
-<div style="padding-top:8px"><label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+<div class="form-group"><label class="form-label">Frontpage &amp; Tampilan</label>
+<div style="padding-top:8px;display:flex;flex-wrap:wrap;gap:18px"><label style="display:flex;align-items:center;gap:10px;cursor:pointer">
 <div class="switch"><input type="checkbox" name="is_frontpage" value="1" <?=($page['is_frontpage']??0)?'checked':''?>><span class="slider"></span></div>
-<span style="font-size:13px">Jadikan Frontpage</span></label></div></div>
+<span style="font-size:13px">Jadikan Frontpage</span></label>
+<label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+<div class="switch"><input type="checkbox" name="site_chrome" value="1" <?=(!$page || !empty($page['site_chrome']))?'checked':''?>><span class="slider"></span></div>
+<span style="font-size:13px">Tampilkan Navbar &amp; Footer</span></label></div></div>
 </div>
 <div style="display:flex;gap:10px;margin-top:20px">
 <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Page</button>

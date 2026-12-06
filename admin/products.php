@@ -109,8 +109,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         flash('error', 'SKU "' . $sku . '" sudah dipakai produk lain.');
         redirect($productId ? "products.php?action=edit&id=$productId" : 'products.php?action=create');
     }
-    if ($stock === '' || !ctype_digit($stock)) {
-        flash('error', 'Stok wajib diisi dengan angka bulat nol atau lebih.');
+    if ($stock !== '' && !ctype_digit($stock)) {
+        flash('error', 'Stok harus berupa angka bulat nol atau lebih.');
         redirect($productId ? "products.php?action=edit&id=$productId" : 'products.php?action=create');
     }
     if ($price !== '' && (!is_numeric($price) || (float)$price < 0)) {
@@ -131,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'description' => $description,
         'price' => $price,
         'sku' => $sku,
-        'stock' => (int)$stock,
+        'stock' => $stock === '' ? '' : (int)$stock,
         'image' => $image,
         'status' => $status,
         'updated_at' => $now,
@@ -193,13 +193,13 @@ include __DIR__ . '/includes/header.php';
             <div class="form-row">
                 <div class="form-group">
                     <label class="form-label">SKU</label>
-                    <input type="text" name="sku" class="form-control" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{1,39}" placeholder="Contoh: WIN11-PRO-0001" style="text-transform:uppercase;font-family:monospace" value="<?= e($product['sku'] ?? '') ?>">
+                    <input type="text" name="sku" class="form-control" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{1,39}" placeholder="Contoh: VANILL-0001" style="text-transform:uppercase;font-family:monospace" value="<?= e($product['sku'] ?? '') ?>">
                     <div class="form-hint">Kode unik produk. Kosongkan untuk dibuat otomatis.</div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Stok Tersedia *</label>
-                    <input type="number" name="stock" class="form-control" min="0" step="1" required value="<?= e(isset($product['stock']) ? (string)$product['stock'] : '') ?>" placeholder="0">
-                    <div class="form-hint">Jumlah unit / lisensi yang siap dijual.</div>
+                    <label class="form-label">Stok Tersedia</label>
+                    <input type="number" name="stock" class="form-control" min="0" step="1" value="<?= e(isset($product['stock']) && $product['stock'] !== '' ? (string)$product['stock'] : '') ?>" placeholder="Opsional">
+                    <div class="form-hint">Opsional. Kosongkan jika ketersediaan dikonfirmasi per permintaan.</div>
                 </div>
             </div>
             <div class="form-row">

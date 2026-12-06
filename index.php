@@ -25,8 +25,10 @@ function servePublicHtml(string $file, string $dir): void {
     $html = preg_replace('#/(tentang|produk|proses|blog|kontak)\.php(?=["\'\#?])#', '/$1', $html);
 
     // Form "Hubungi Kami" (tombol .nav-cta) -> WhatsApp
-    $tag = '<script src="/public/assets/contact-modal.js" defer></script>';
-    $html = stripos($html, '</body>') !== false ? preg_replace('#</body>#i', $tag . '</body>', $html, 1) : $html . $tag;
+    if (stripos($html, '/public/assets/contact-modal.js') === false) {
+        $tag = '<script src="/public/assets/contact-modal.js" defer></script>';
+        $html = stripos($html, '</body>') !== false ? preg_replace('#</body>#i', $tag . '</body>', $html, 1) : $html . $tag;
+    }
 
     header('Content-Type: text/html; charset=UTF-8');
     echo $html;
@@ -34,9 +36,9 @@ function servePublicHtml(string $file, string $dir): void {
 }
 
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/');
-$name = basename($path);
-$slug = ($name === '' || $name === 'index.php' || $name === 'index') ? 'home'
-    : (preg_match('/^([A-Za-z0-9_-]+)(?:\.php)?$/', $name, $m) ? $m[1] : '');
+$trimmed = trim($path, '/');
+$slug = ($trimmed === '' || $trimmed === 'index.php' || $trimmed === 'index') ? 'home'
+    : (preg_match('/^([A-Za-z0-9_-]+)(?:\.php)?$/', $trimmed, $m) ? $m[1] : '');
 
 if ($slug === 'home' && is_file(__DIR__ . '/public/home/index.html')) {
     servePublicHtml(__DIR__ . '/public/home/index.html', '/public/home/');

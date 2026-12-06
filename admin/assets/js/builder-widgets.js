@@ -143,7 +143,7 @@ const btnCls = s => 'btn ' + ({ primary: 'btn-primary', outline: 'mbg-btn-outlin
 const btnV = [['primary', 'Utama (gradasi)'], ['outline', 'Outline'], ['dark', 'Gelap'], ['light', 'Transparan (di latar gelap)']];
 reg('button', 'Tombol', 'fa-hand-pointer', 'Dasar',
   { text: 'Hubungi Kami', url: '#', variant: 'primary', size: 'md', icon: 'fas fa-arrow-right', iconPos: 'after', newTab: false, full: false, align: 'left' },
-  [F.text('text', 'Teks tombol'), F.url('url', 'Tautan', { hint: 'Contoh: #contact, /public/pages/produk.html, https://wa.me/628…' }), F.sw('newTab', 'Buka di tab baru'),
+  [F.text('text', 'Teks tombol'), F.url('url', 'Tautan', { hint: 'Contoh: #contact, /produk, https://wa.me/628…' }), F.sw('newTab', 'Buka di tab baru'),
    F.icon('icon', 'Ikon (Font Awesome)'), F.seg('iconPos', 'Posisi ikon', [['before', 'Sebelum'], ['after', 'Sesudah']]),
    F.sel('variant', 'Gaya', btnV, { tab: 's' }), F.seg('size', 'Ukuran', [['sm', 'Kecil'], ['md', 'Sedang'], ['lg', 'Besar']], { tab: 's' }),
    F.seg('align', 'Perataan', ALIGN, { tab: 's' }), F.sw('full', 'Lebar penuh', { tab: 's' })],

@@ -69,7 +69,7 @@ include __DIR__.'/includes/header.php';
 <?php else:foreach($availablePosts as $pt):?><form method="POST" style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <?=csrfField()?><input type="hidden" name="form_action" value="add_item"><input type="hidden" name="type" value="post">
 <input type="hidden" name="object_id" value="<?=$pt['id']?>"><input type="hidden" name="title" value="<?=e($pt['title'])?>">
-<input type="hidden" name="url" value="/post/<?=e($pt['slug'])?>">
+<input type="hidden" name="url" value="<?=e(postPublicUrl($pt))?>">
 <span style="flex:1;font-size:13px"><?=e($pt['title'])?></span>
 <button type="submit" class="btn btn-sm btn-secondary"><i class="fas fa-plus"></i></button></form><?php endforeach;endif;?></div>
 </div></div>
@@ -82,10 +82,20 @@ include __DIR__.'/includes/header.php';
 <div style="flex:1"><input type="text" name="items[<?=$item['id']?>][title]" class="form-control" value="<?=e($item['title'])?>" style="margin-bottom:6px">
 <input type="text" name="items[<?=$item['id']?>][url]" class="form-control" value="<?=e($item['url'])?>" style="font-size:12px">
 <input type="hidden" name="items[<?=$item['id']?>][order]" value="<?=$item['order_num']??0?>"></div>
-<button type="submit" name="form_action" value="delete_item" formaction="menus.php" class="btn btn-sm btn-danger btn-icon" data-confirm="Hapus?"
-onclick="this.form.item_id.value=<?=$item['id']?>"><i class="fas fa-trash"></i></button>
+<button type="button" class="btn btn-sm btn-danger btn-icon js-delete-menu-item" data-item-id="<?=(int)$item['id']?>" title="Hapus"><i class="fas fa-trash"></i></button>
 </div><?php endforeach;?>
 <input type="hidden" name="item_id" value="">
 <button type="submit" class="btn btn-primary" style="margin-top:12px"><i class="fas fa-save"></i> Simpan Menu</button>
-</form><?php endif;?></div></div></div>
+</form>
+<script>
+document.querySelectorAll('.js-delete-menu-item').forEach(function(btn){
+    btn.addEventListener('click',function(){
+        if(!confirm('Hapus?')) return;
+        var form=this.form;
+        form.querySelector('input[name="form_action"]').value='delete_item';
+        form.querySelector('input[name="item_id"]').value=this.dataset.itemId;
+        form.submit();
+    });
+});
+</script><?php endif;?></div></div></div>
 <?php include __DIR__.'/includes/footer.php';?>

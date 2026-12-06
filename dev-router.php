@@ -40,6 +40,10 @@ if (preg_match('#^/([A-Za-z0-9_-]+)\.php$#', $path, $m)
 $file = realpath($root . $path);
 if ($path !== '/' && $file !== false && str_starts_with($file, $root)) {
     if (is_dir($file)) {
+        if (!str_ends_with($path, '/')) {
+            header('Location: ' . $path . '/' . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''), true, 301);
+            exit;
+        }
         foreach (['index.php', 'index.html'] as $index) {
             if (!is_file("$file/$index")) continue;
             if ($index === 'index.html') return false;

@@ -230,7 +230,7 @@ function brandFaviconTags(): string {
 function publicCatalogNavigation(): string {
     $ctaLabel = getSetting('nav_cta_label', 'Hubungi Kami');
     $ctaUrl = getSetting('nav_cta_url', '#contact');
-    if (str_starts_with($ctaUrl, '#')) $ctaUrl = '/public/home/index.html' . $ctaUrl;
+    if (str_starts_with($ctaUrl, '#')) $ctaUrl = '/' . $ctaUrl;
 
     $menus = loadData('menus');
     $menu = $menus[0] ?? null;
@@ -241,15 +241,15 @@ function publicCatalogNavigation(): string {
     foreach ($items as $item) {
         $url = (string)($item['url'] ?? '');
         if ($url === '') continue;
-        if (str_starts_with($url, '#')) $url = '/public/home/index.html' . $url;
+        if (str_starts_with($url, '#')) $url = '/' . $url;
         $links .= '<a href="' . e($url) . '">' . e((string)($item['title'] ?? '')) . '</a>';
     }
     $links .= '<a href="' . e($ctaUrl) . '" class="nav-cta">' . e($ctaLabel) . '</a>';
 
     return '<div class="nav-wrap"><nav class="nav" aria-label="Navigasi utama">'
-        . '<a href="/public/home/" class="nav-logo" aria-label="PT Solnovis Main Global, beranda">' . brandMarkHtml() . '</a>'
+        . '<a href="/" class="nav-logo" aria-label="PT Solnovis Main Global, beranda">' . brandMarkHtml() . '</a>'
         . '<div class="nav-links" id="navLinks">' . $links . '</div>'
-        . '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>'
+        . '<button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false"><i class="fas fa-bars"></i></button>'
         . '</nav></div>'
         . '<script src="/public/home/js/main.js" defer></script>'
         // main.js owns the menu toggle and the language switch; this only adds the scrolled state.
@@ -260,7 +260,7 @@ function publicCatalogFooter(): string {
     $whatsappNumber = '6281229855776';
 
     return '<footer class="footer"><div class="container"><div class="footer-grid">'
-        . '<div class="footer-brand"><a href="/public/home/" class="nav-logo" aria-label="PT Solnovis Main Global, beranda">' . brandMarkHtml() . '</a>'
+        . '<div class="footer-brand"><a href="/" class="nav-logo" aria-label="PT Solnovis Main Global, beranda">' . brandMarkHtml() . '</a>'
         . '<p>Bringing Nature’s Finest to the World. Mitra sourcing dan trading komoditas dari Indonesia.</p></div>'
         . '<div><h4>Jelajahi</h4><ul><li><a href="/tentang">Tentang Solnovis</a></li><li><a href="/produk">Komoditas</a></li><li><a href="/proses">Proses perdagangan</a></li><li><a href="/blog">Blog</a></li></ul></div>'
         . '<div><h4>Komoditas</h4><ul><li><a href="/produk#spices">Rempah-rempah</a></li><li><a href="/produk#agriculture">Hasil pertanian</a></li><li><a href="/kontak">Diskusikan kebutuhan</a></li></ul></div>'
@@ -296,7 +296,7 @@ function syncPageToPublic(array $page): bool {
         . '<meta name="description" content="' . $description . '">' . "\n"
         . brandFaviconTags()
         . "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\">\n"
-        . "<link rel=\"stylesheet\" href=\"../home/css/style.css\">\n"
+        . "<link rel=\"stylesheet\" href=\"/public/home/css/style.css\">\n"
         . '<style>' . $css . "</style>\n</head>\n<body" . $bodyClass . ">\n"
         . $catalogNavigation
         . $content
@@ -356,7 +356,7 @@ function renderProductCatalog(): string {
         . '@media(max-width:600px){.cms-product-grid{grid-template-columns:1fr}}'
         . '.cms-product-card{display:flex;flex-direction:column;padding:0;min-width:0;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.92);border:1px solid rgba(13,148,136,.14);box-shadow:0 12px 32px rgba(15,23,42,.06);backdrop-filter:blur(6px)}'
         . '.cms-product-catalog .cms-product-card{transition:transform .25s ease,box-shadow .25s ease}'
-        . '.cms-product-catalog .cms-product-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(13,148,136,.16)}'
+        . '.cms-product-catalog .cms-product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}'
         . '.cms-product-catalog .cms-product-card::before{display:none;animation:none}'
         . '.cms-product-image,.cms-product-placeholder{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:linear-gradient(135deg,rgba(13,148,136,.12),rgba(22,163,74,.1));border-bottom:1px solid rgba(13,148,136,.1)}'
         . '.cms-product-placeholder{display:grid;place-items:center;color:var(--turquoise);font-size:42px}'
@@ -376,7 +376,7 @@ function renderProductCatalog(): string {
         . '.cms-product-quantity::-webkit-outer-spin-button,.cms-product-quantity::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}'
         . '.cms-product-order-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;padding:0 14px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--turquoise),#2dd4bf);color:#fff;text-decoration:none;font:700 .9rem var(--font);white-space:nowrap;cursor:pointer;box-shadow:0 10px 20px rgba(13,148,136,.2);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}'
         . '.cms-product-order-link i{font-size:1.05rem}'
-        . '.cms-product-catalog .cms-product-order-link:hover{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;transform:translateY(-1px);box-shadow:0 12px 24px rgba(13,148,136,.26)}'
+        . '.cms-product-catalog .cms-product-order-link:hover{background:var(--gold-light);color:var(--forest-deep);transform:translateY(-1px);box-shadow:0 10px 22px rgba(201,154,59,.28)}'
         . '.cms-product-empty{grid-column:1/-1;color:var(--muted);padding:28px;border:1px dashed var(--border);border-radius:var(--radius-sm);text-align:center}'
         . '.vanilla-catalog-feature{display:grid;grid-template-columns:.82fr 1.18fr;align-items:stretch;margin:0 0 24px;overflow:hidden;border:1px solid rgba(201,154,59,.22);border-radius:var(--card-radius);background:var(--forest-deep);box-shadow:var(--glass-shadow)}'
         . '.vanilla-catalog-feature-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,54px);color:#fff}'
@@ -409,9 +409,10 @@ function renderProductCatalog(): string {
         . '.cms-order-form input,.cms-order-form textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}'
         . '.cms-order-form textarea{min-height:96px;resize:vertical}'
         . '.cms-order-form .submit-row{display:flex;justify-content:flex-end;margin-top:8px}'
-        . '.cms-order-form .btn-submit{border:0;border-radius:12px;background:linear-gradient(135deg,var(--turquoise),#2dd4bf);color:#fff;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 12px 24px rgba(13,148,136,.2)}'
+        . '.cms-order-form .btn-submit{border:0;border-radius:12px;background:var(--gold);color:var(--forest-deep);padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 22px rgba(201,154,59,.24)}'
+        . '.cms-order-form .btn-submit:hover{background:var(--gold-light)}'
         . '@media(max-width:600px){.cms-product-catalog{padding:128px 0 64px}.cms-product-info{padding:18px}.cms-order-modal-panel{padding:20px}}'
-        . '</style><section class="section cms-product-catalog"><div class="container">'
+        . '</style><section class="section cms-product-catalog" id="spices"><div class="container">'
         . '<header class="section-header center"><div class="section-label">Komoditas Indonesia</div>'
         . '<h1 class="section-title">Katalog Komoditas</h1>'
         . '<p class="section-desc">Jelajahi rempah dan hasil pertanian. Ketersediaan, spesifikasi, dan volume dikonfirmasi untuk setiap permintaan.</p></header>'
@@ -430,7 +431,7 @@ function renderProductCatalog(): string {
 
     if (!$products) return $html . '<p class="cms-product-empty">Produk belum tersedia.</p></div></section>';
 
-    $html .= '<div class="cms-product-grid">';
+    $html .= '<div class="cms-product-grid" id="agriculture">';
     foreach ($products as $product) {
         $name = e((string)($product['name'] ?? ''));
         $image = productImageUrlForPage((string)($product['image'] ?? ''));
@@ -469,7 +470,7 @@ function renderProductCatalog(): string {
         . '<div class="field"><label for="cmsOrderNotes">Catatan (opsional)</label><textarea id="cmsOrderNotes" name="notes" placeholder="Tulis catatan tambahan..."></textarea></div>'
         . '<div class="submit-row"><button type="submit" class="btn-submit">Kirim pertanyaan ke WhatsApp</button></div>'
         . '</form></div></div>'
-        . '<script>(function(){var modal=document.getElementById("cmsOrderModal");var form=modal?modal.querySelector(".cms-order-form"):null;var productInput=modal?modal.querySelector("input[name=\"product\"]"):null;var quantityInput=modal?modal.querySelector("input[name=\"quantity\"]"):null;var nameInput=modal?modal.querySelector("input[name=\"name\"]"):null;var phoneInput=modal?modal.querySelector("input[name=\"phone\"]"):null;var notesInput=modal?modal.querySelector("textarea[name=\"notes\"]"):null;var whatsappNumber="' . e($whatsappNumber) . '";function closeModal(){if(!modal)return;modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");}document.querySelectorAll(".cms-qty-btn").forEach(function(btn){btn.addEventListener("click",function(){var input=btn.parentNode.querySelector(".cms-product-quantity");var next=(parseFloat(input.value)||1)+parseFloat(btn.dataset.step);input.value=Math.max(0.01,next);});});document.querySelectorAll(".cms-product-order-link").forEach(function(link){link.addEventListener("click",function(){if(!modal||!productInput||!quantityInput||!nameInput||!phoneInput)return;var quantity=Math.max(0.01,parseFloat(link.closest(".cms-product-order").querySelector(".cms-product-quantity").value)||1);productInput.value=link.dataset.product||"Komoditas";quantityInput.value=quantity;nameInput.value="";phoneInput.value="";if(notesInput){notesInput.value="";}modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");setTimeout(function(){nameInput.focus();},50);});});modal&&modal.querySelector(".cms-order-modal-close")&&modal.querySelector(".cms-order-modal-close").addEventListener("click",closeModal);modal&&modal.addEventListener("click",function(event){if(event.target===modal){closeModal();}});form&&form.addEventListener("submit",function(event){event.preventDefault();var product=(productInput.value||"Komoditas").trim();var quantity=Math.max(0.01,parseFloat(quantityInput.value||"1")||1);var name=(nameInput.value||"").trim();var phone=(phoneInput.value||"").trim();var notes=(notesInput?notesInput.value:" ").trim();var message=["Halo PT Solnovis Main Global, saya ingin meminta penawaran untuk *"+product+"*.","Estimasi volume: "+quantity,"Nama: "+name,"WhatsApp: "+phone,notes?"Catatan: "+notes:""];window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message.filter(Boolean).join("\n")),"_blank","noopener,noreferrer");closeModal();});})();</script>';
+        . '<script>(function(){var modal=document.getElementById("cmsOrderModal");var form=modal?modal.querySelector(".cms-order-form"):null;var productInput=modal?modal.querySelector("input[name=\"product\"]"):null;var quantityInput=modal?modal.querySelector("input[name=\"quantity\"]"):null;var nameInput=modal?modal.querySelector("input[name=\"name\"]"):null;var phoneInput=modal?modal.querySelector("input[name=\"phone\"]"):null;var notesInput=modal?modal.querySelector("textarea[name=\"notes\"]"):null;var whatsappNumber="' . e($whatsappNumber) . '";function closeModal(){if(!modal)return;modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");}document.querySelectorAll(".cms-qty-btn").forEach(function(btn){btn.addEventListener("click",function(){var input=btn.parentNode.querySelector(".cms-product-quantity");var next=(parseInt(input.value,10)||1)+parseInt(btn.dataset.step,10);input.value=Math.max(1,next);});});document.querySelectorAll(".cms-product-order-link").forEach(function(link){link.addEventListener("click",function(){if(!modal||!productInput||!quantityInput||!nameInput||!phoneInput)return;var quantity=Math.max(1,parseFloat(link.closest(".cms-product-order").querySelector(".cms-product-quantity").value)||1);productInput.value=link.dataset.product||"Komoditas";quantityInput.value=quantity;nameInput.value="";phoneInput.value="";if(notesInput){notesInput.value="";}modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");setTimeout(function(){nameInput.focus();},50);});});modal&&modal.querySelector(".cms-order-modal-close")&&modal.querySelector(".cms-order-modal-close").addEventListener("click",closeModal);modal&&modal.addEventListener("click",function(event){if(event.target===modal){closeModal();}});document.addEventListener("keydown",function(event){if(event.key==="Escape"&&modal&&modal.classList.contains("is-open")){closeModal();}});form&&form.addEventListener("submit",function(event){event.preventDefault();var product=(productInput.value||"Komoditas").trim();var quantity=Math.max(0.01,parseFloat(quantityInput.value||"1")||1);var name=(nameInput.value||"").trim();var phone=(phoneInput.value||"").trim();var notes=(notesInput?notesInput.value:" ").trim();var message=["Halo PT Solnovis Main Global, saya ingin meminta penawaran untuk *"+product+"*.","Estimasi volume: "+quantity,"Nama: "+name,"WhatsApp: "+phone,notes?"Catatan: "+notes:""];window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message.filter(Boolean).join("\n")),"_blank","noopener,noreferrer");closeModal();});})();</script>';
     return $html . '</div></section>';
 }
 
@@ -545,7 +546,7 @@ function blogStyles(): string {
         . '.blog-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(13,148,136,.16)}'
         . '.blog-card-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,rgba(13,148,136,.12),rgba(22,163,74,.1))}'
         . '.blog-card-placeholder{display:grid;width:100%;aspect-ratio:16/9;place-items:center;background:linear-gradient(135deg,#dff7f4,#eef5f7);color:var(--turquoise);font-size:2.4rem}'
-        . '.blog-card-body{display:flex;flex:1;flex-direction:column;gap:10px;padding:20px 22px 22px}'
+        . '.blog-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:10px;padding:20px 22px 22px}'
         . '.blog-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--muted);font-size:.8rem}'
         . '.blog-meta i{margin-right:4px;color:var(--turquoise)}'
         . '.blog-category{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(13,148,136,.1);color:var(--turquoise-dark);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}'
@@ -753,7 +754,7 @@ function renderBlogPostPage(array $post): string {
         . '<meta property="og:type" content="article">' . "\n"
         . brandFaviconTags()
         . "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\">\n"
-        . "<link rel=\"stylesheet\" href=\"../home/css/style.css\">\n"
+        . "<link rel=\"stylesheet\" href=\"/public/home/css/style.css\">\n"
         . blogStyles() . ($needsShareAssets ? socialShareStyles() : '') . "\n</head>\n<body class=\"catalog-page\">\n"
         . publicCatalogNavigation() . "\n"
         . '<main class="article-section"><div class="container"><article class="article-wrap">'
@@ -774,6 +775,7 @@ function renderBlogPostPage(array $post): string {
         . $relatedHtml
         . '</article></div></main>'
         . "\n" . publicCatalogFooter()
+        . "\n<script src=\"/public/assets/contact-modal.js\" defer></script>"
         . ($needsShareAssets ? "\n" . socialShareScript() : '')
         . "\n</body>\n</html>\n";
 }

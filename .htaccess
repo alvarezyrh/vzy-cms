@@ -10,9 +10,10 @@ RewriteBase /
 # Prevent uploaded PHP files from being served or executed.
 RewriteRule ^uploads/.*\.php$ - [F,L,NC]
 
-# Canonical extensionless URLs for public pages.
+# Canonical extensionless URLs for public pages (only external requests, not internal rewrites).
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]|$) [NC]
 RewriteRule ^index\.php$ / [R=301,L,NC]
-RewriteRule ^(tentang|produk|proses|blog|kontak)\.php$ /$1 [R=301,L,NC]
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteCond %{REQUEST_URI} !^/admin/
 RewriteCond %{REQUEST_URI} !=/fix-permissions.php
 RewriteRule ^([A-Za-z0-9_-]+)\.php$ /$1 [R=301,L,NC]
@@ -22,15 +23,13 @@ RewriteRule ^public/home/(index\.html)?$ / [R=301,L]
 RewriteRule ^public/pages/home\.html$ / [R=301,L]
 RewriteRule ^public/pages/([A-Za-z0-9_-]+)\.html$ /$1 [R=301,L]
 
+# Block direct access to sensitive folders before serving real files
+RewriteRule ^(database|config|includes)(/|$) - [F,L]
+
 # Don't rewrite real files/folders
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
-
-# Block direct access to sensitive folders
-RewriteRule ^database/ - [F,L]
-RewriteRule ^config/ - [F,L]
-RewriteRule ^includes/ - [F,L]
 
 # Admin folder - pass through
 RewriteRule ^admin/ - [L]
