@@ -95,7 +95,7 @@ Di panel domain/redirect hosting, set `https://solnovis.co.id` sebagai tujuan ut
 ### 6. Uji website dan CMS
 
 - Buka `https://solnovis.co.id/`.
-- Uji halaman `/tentang.php`, `/produk.php`, `/proses.php`, `/blog.php`, dan `/kontak.php`.
+- Uji halaman `/tentang`, `/produk`, `/proses`, `/blog`, dan `/kontak`. URL lama dengan akhiran `.php` dialihkan secara permanen ke URL tanpa ekstensi.
 - Buka `https://solnovis.co.id/admin/login.php` dan masuk menggunakan akun CMS yang tersedia.
 - Uji simpan perubahan halaman atau artikel dan upload gambar untuk memastikan folder data dapat ditulis.
 - Pastikan `https://solnovis.co.id/database/users.json` dan file di `config/` tidak dapat dibaca publik (seharusnya menghasilkan **403** atau **404**).

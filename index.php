@@ -1,5 +1,5 @@
 <?php
-// Front controller publik: / dan /index.php => beranda, /{slug}.php => halaman lain (about.php, produk.php, dst).
+// Front controller publik: / dan /index.php => beranda, /{slug}.php atau /{slug} => halaman lain.
 // Halaman tetap digenerate ke public/home/index.html & public/pages/{slug}.html, lalu disajikan lewat URL .php.
 
 function servePublicHtml(string $file, string $dir): void {
@@ -18,9 +18,11 @@ function servePublicHtml(string $file, string $dir): void {
         return $m[1] . '="/' . implode('/', $parts) . (substr($u, -1) === '/' ? '/' : '') . '"';
     }, $html);
 
-    // URL lama -> URL baru (.php)
-    $html = preg_replace('#(["\'(])/public/home/(?:index\.html)?(?=["\'\#?)])#', '$1/index.php', $html);
-    $html = preg_replace('#(["\'(])/public/pages/([A-Za-z0-9_%.-]+)\.html(?=["\'\#?)])#', '$1/$2.php', $html);
+    // URL lama -> URL baru (tanpa ekstensi .php)
+    $html = preg_replace('#(["\'(])/public/home/(?:index\.html)?(?=["\'\#?)])#', '$1/', $html);
+    $html = preg_replace('#(["\'(])/public/pages/([A-Za-z0-9_%.-]+)\.html(?=["\'\#?)])#', '$1/$2', $html);
+    $html = str_replace('/index.php', '/', $html);
+    $html = preg_replace('#/(tentang|produk|proses|blog|kontak)\.php(?=["\'\#?])#', '/$1', $html);
 
     // Form "Hubungi Kami" (tombol .nav-cta) -> WhatsApp
     $tag = '<script src="/public/assets/contact-modal.js" defer></script>';
@@ -33,7 +35,8 @@ function servePublicHtml(string $file, string $dir): void {
 
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/');
 $name = basename($path);
-$slug = ($name === '' || $name === 'index.php') ? 'home' : (preg_match('/^([A-Za-z0-9_-]+)\.php$/', $name, $m) ? $m[1] : '');
+$slug = ($name === '' || $name === 'index.php' || $name === 'index') ? 'home'
+    : (preg_match('/^([A-Za-z0-9_-]+)(?:\.php)?$/', $name, $m) ? $m[1] : '');
 
 if ($slug === 'home' && is_file(__DIR__ . '/public/home/index.html')) {
     servePublicHtml(__DIR__ . '/public/home/index.html', '/public/home/');
@@ -43,4 +46,4 @@ if ($slug !== '' && $slug !== 'home' && is_file($f = __DIR__ . '/public/pages/' 
 }
 
 http_response_code(404);
-echo '<!DOCTYPE html><meta charset="utf-8"><title>404</title><body style="font-family:sans-serif;text-align:center;padding:80px"><h1>404</h1><p>Halaman tidak ditemukan. <a href="/index.php">Kembali ke beranda</a></p>';
+echo '<!DOCTYPE html><meta charset="utf-8"><title>404</title><body style="font-family:sans-serif;text-align:center;padding:80px"><h1>404</h1><p>Halaman tidak ditemukan. <a href="/">Kembali ke beranda</a></p>';

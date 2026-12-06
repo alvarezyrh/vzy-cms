@@ -10,10 +10,17 @@ RewriteBase /
 # Prevent uploaded PHP files from being served or executed.
 RewriteRule ^uploads/.*\.php$ - [F,L,NC]
 
-# URL lama halaman statis -> URL baru (.php)
-RewriteRule ^public/home/(index\.html)?$ /index.php [R=301,L]
-RewriteRule ^public/pages/home\.html$ /index.php [R=301,L]
-RewriteRule ^public/pages/([A-Za-z0-9_-]+)\.html$ /$1.php [R=301,L]
+# Canonical extensionless URLs for public pages.
+RewriteRule ^index\.php$ / [R=301,L,NC]
+RewriteRule ^(tentang|produk|proses|blog|kontak)\.php$ /$1 [R=301,L,NC]
+RewriteCond %{REQUEST_URI} !^/admin/
+RewriteCond %{REQUEST_URI} !=/fix-permissions.php
+RewriteRule ^([A-Za-z0-9_-]+)\.php$ /$1 [R=301,L,NC]
+
+# URL lama halaman statis -> URL baru (tanpa ekstensi .php)
+RewriteRule ^public/home/(index\.html)?$ / [R=301,L]
+RewriteRule ^public/pages/home\.html$ / [R=301,L]
+RewriteRule ^public/pages/([A-Za-z0-9_-]+)\.html$ /$1 [R=301,L]
 
 # Don't rewrite real files/folders
 RewriteCond %{REQUEST_FILENAME} -f [OR]

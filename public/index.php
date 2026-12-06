@@ -1,4 +1,4 @@
 <?php
 // Public frontend entry point.
-header('Location: /index.php');
+header('Location: /');
 exit;

@@ -214,8 +214,8 @@ function publicPagePath(string $slug): string {
 
 function publicPageUrl(array $page): string {
     return ($page['slug'] ?? '') === 'home'
-        ? '/index.php'
-        : '/' . rawurlencode($page['slug'] ?? '') . '.php';
+        ? '/'
+        : '/' . rawurlencode($page['slug'] ?? '');
 }
 
 // Full Solnovis wordmark used in the shared public navigation and footer.
@@ -251,7 +251,9 @@ function publicCatalogNavigation(): string {
         . '<div class="nav-links" id="navLinks">' . $links . '</div>'
         . '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>'
         . '</nav></div>'
-        . '<script>(function(){var toggle=document.querySelector(".nav-toggle");var links=document.querySelector(".nav-links");var nav=document.querySelector(".nav");if(toggle&&links){toggle.addEventListener("click",function(){var open=links.classList.toggle("open");toggle.setAttribute("aria-expanded",open?"true":"false");});links.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){links.classList.remove("open");toggle.setAttribute("aria-expanded","false");});});}if(nav){var update=function(){nav.classList.toggle("scrolled",window.scrollY>40);};window.addEventListener("scroll",update,{passive:true});update();}})();</script>';
+        . '<script src="/public/home/js/main.js" defer></script>'
+        // main.js owns the menu toggle and the language switch; this only adds the scrolled state.
+        . '<script>(function(){var nav=document.querySelector(".nav");if(!nav)return;var update=function(){nav.classList.toggle("scrolled",window.scrollY>40);};window.addEventListener("scroll",update,{passive:true});update();})();</script>';
 }
 
 function publicCatalogFooter(): string {
@@ -260,9 +262,9 @@ function publicCatalogFooter(): string {
     return '<footer class="footer"><div class="container"><div class="footer-grid">'
         . '<div class="footer-brand"><a href="/public/home/" class="nav-logo" aria-label="PT Solnovis Main Global, beranda">' . brandMarkHtml() . '</a>'
         . '<p>Bringing Nature’s Finest to the World. Mitra sourcing dan trading komoditas dari Indonesia.</p></div>'
-        . '<div><h4>Jelajahi</h4><ul><li><a href="/tentang.php">Tentang Solnovis</a></li><li><a href="/produk.php">Komoditas</a></li><li><a href="/proses.php">Proses perdagangan</a></li><li><a href="/blog.php">Blog</a></li></ul></div>'
-        . '<div><h4>Komoditas</h4><ul><li><a href="/produk.php#spices">Rempah-rempah</a></li><li><a href="/produk.php#agriculture">Hasil pertanian</a></li><li><a href="/kontak.php">Diskusikan kebutuhan</a></li></ul></div>'
-        . '<div><h4>Kontak</h4><ul><li><a href="/kontak.php">Halaman kontak</a></li><li><a href="mailto:solnovis.mg@gmail.com">solnovis.mg@gmail.com</a></li><li><a href="https://wa.me/' . e($whatsappNumber) . '" target="_blank" rel="noopener noreferrer">+62 812 2985 5776</a></li><li>Bekasi, Indonesia</li></ul></div>'
+        . '<div><h4>Jelajahi</h4><ul><li><a href="/tentang">Tentang Solnovis</a></li><li><a href="/produk">Komoditas</a></li><li><a href="/proses">Proses perdagangan</a></li><li><a href="/blog">Blog</a></li></ul></div>'
+        . '<div><h4>Komoditas</h4><ul><li><a href="/produk#spices">Rempah-rempah</a></li><li><a href="/produk#agriculture">Hasil pertanian</a></li><li><a href="/kontak">Diskusikan kebutuhan</a></li></ul></div>'
+        . '<div><h4>Kontak</h4><ul><li><a href="/kontak">Halaman kontak</a></li><li><a href="mailto:solnovis.mg@gmail.com">solnovis.mg@gmail.com</a></li><li><a href="https://wa.me/' . e($whatsappNumber) . '" target="_blank" rel="noopener noreferrer">+62 812 2985 5776</a></li><li>Bekasi, Indonesia</li></ul></div>'
         . '</div><div class="footer-bottom"><span>&copy; PT Solnovis Main Global</span><span>From Indonesia to the World</span></div></div></footer>';
 }
 
@@ -346,7 +348,8 @@ function renderProductCatalog(): string {
         . '.cms-product-catalog::before{width:520px;height:520px;top:-180px;left:-160px;background:rgba(45,212,191,.35)}'
         . '.cms-product-catalog::after{width:560px;height:560px;bottom:-220px;right:-180px;background:rgba(74,222,128,.25)}'
         . '.cms-product-catalog .section-header{margin-bottom:40px}'
-        . '.cms-product-catalog .section-desc{max-width:560px;margin-left:auto;margin-right:auto}'
+        . '.cms-product-catalog .section-header{text-align:left}'
+        . '.cms-product-catalog .section-desc{max-width:560px;margin:0}'
         // Grid: 4 columns on wide screens, 2 on tablet, 1 on phone.
         . '.cms-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:stretch}'
         . '@media(max-width:1100px){.cms-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}'
@@ -375,6 +378,26 @@ function renderProductCatalog(): string {
         . '.cms-product-order-link i{font-size:1.05rem}'
         . '.cms-product-catalog .cms-product-order-link:hover{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;transform:translateY(-1px);box-shadow:0 12px 24px rgba(13,148,136,.26)}'
         . '.cms-product-empty{grid-column:1/-1;color:var(--muted);padding:28px;border:1px dashed var(--border);border-radius:var(--radius-sm);text-align:center}'
+        . '.vanilla-catalog-feature{display:grid;grid-template-columns:.82fr 1.18fr;align-items:stretch;margin:0 0 24px;overflow:hidden;border:1px solid rgba(201,154,59,.22);border-radius:var(--card-radius);background:var(--forest-deep);box-shadow:var(--glass-shadow)}'
+        . '.vanilla-catalog-feature-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,54px);color:#fff}'
+        . '.vanilla-catalog-feature-copy .section-label{color:var(--gold-light)}'
+        . '.vanilla-catalog-feature-copy h2{margin:12px 0 12px;color:#fff;font:500 clamp(2rem,4vw,3.5rem)/1.04 var(--serif);letter-spacing:-.03em}'
+        . '.vanilla-catalog-feature-copy p{margin:0;color:rgba(255,255,255,.78)}'
+        . '.vanilla-catalog-feature-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}'
+        . '.vanilla-catalog-feature-specs span{padding:10px;border:1px solid rgba(234,210,154,.28);color:var(--gold-light);font-size:.72rem;font-weight:800;text-align:center}'
+        . '.vanilla-catalog-feature img{width:100%;height:100%;max-height:420px;object-fit:cover}'
+        . '.vanilla-catalog-feature-details{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin:0 0 24px}'
+        . '.vanilla-catalog-feature-details>img{border-radius:var(--card-radius)}'
+        . '.vanilla-catalog-feature-details img{width:100%;height:100%;max-height:330px;object-fit:cover}'
+        . '.vanilla-catalog-feature-details-copy{display:flex;flex-direction:column;justify-content:center;padding:28px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--paper)}'
+        . '.vanilla-catalog-feature-details-copy h3{margin:10px 0;color:var(--forest);font:500 1.55rem var(--serif)}'
+        . '.vanilla-catalog-feature-details-copy p{margin:0;color:var(--muted);font-size:.9rem}'
+        . '.vanilla-catalog-feature-details-copy dl{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin:18px 0 0;background:var(--line)}'
+        . '.vanilla-catalog-feature-details-copy dl div{padding:12px;background:var(--cream)}'
+        . '.vanilla-catalog-feature-details-copy dt{color:var(--leaf);font-size:.66rem;font-weight:800;text-transform:uppercase}'
+        . '.vanilla-catalog-feature-details-copy dd{margin:3px 0 0;color:var(--forest);font-weight:800}'
+        . '@media(max-width:900px){.vanilla-catalog-feature,.vanilla-catalog-feature-details{grid-template-columns:1fr}.vanilla-catalog-feature img{max-height:360px}.vanilla-catalog-feature-details img{max-height:300px}}'
+        . '@media(max-width:600px){.vanilla-catalog-feature-specs{grid-template-columns:1fr}.vanilla-catalog-feature-details-copy dl{grid-template-columns:1fr}}'
         . '.cms-order-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.45);z-index:1000;padding:20px}'
         . '.cms-order-modal.is-open{display:flex}'
         . '.cms-order-modal-panel{position:relative;width:min(100%,480px);background:rgba(255,255,255,.78);border:0;border-radius:var(--card-radius);padding:24px;box-shadow:0 28px 70px rgba(15,23,42,.24);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}'
@@ -391,7 +414,19 @@ function renderProductCatalog(): string {
         . '</style><section class="section cms-product-catalog"><div class="container">'
         . '<header class="section-header center"><div class="section-label">Komoditas Indonesia</div>'
         . '<h1 class="section-title">Katalog Komoditas</h1>'
-        . '<p class="section-desc">Jelajahi rempah dan hasil pertanian. Ketersediaan, spesifikasi, dan volume dikonfirmasi untuk setiap permintaan.</p></header>';
+        . '<p class="section-desc">Jelajahi rempah dan hasil pertanian. Ketersediaan, spesifikasi, dan volume dikonfirmasi untuk setiap permintaan.</p></header>'
+        . '<article class="vanilla-catalog-feature">'
+        . '<div class="vanilla-catalog-feature-copy"><div class="section-label">Product Highlight · Papua, Indonesia</div>'
+        . '<h2>Gourmet Planifolia Vanilla</h2>'
+        . '<p>Grade A+ / Luxury vanilla beans with a rich, creamy aroma and subtle caramel and floral notes.</p>'
+        . '<div class="vanilla-catalog-feature-specs"><span>18–22 cm</span><span>25–35% moisture</span><span>1.8–2.8% vanillin</span></div></div>'
+        . '<img src="/public/uploads/vanilla-catalog/page-1.png" alt="Gourmet Planifolia Vanilla Grade A+ dari Papua" loading="lazy"></article>'
+        . '<article class="vanilla-catalog-feature-details">'
+        . '<img src="/public/uploads/vanilla-catalog/page-2.png" alt="Detail spesifikasi vanili Gourmet Planifolia" loading="lazy">'
+        . '<div class="vanilla-catalog-feature-details-copy"><div class="section-label">Aroma &amp; process</div>'
+        . '<h3>Premium Indonesian Ingredient</h3>'
+        . '<p>Fully ripe beans, traditionally hot-water scalded, sun cured, then conditioned for three months. Batch COA/ROA and export specifications must be reconfirmed.</p>'
+        . '<dl><div><dt>Botanical name</dt><dd>Vanilla Planifolia</dd></div><div><dt>Origin</dt><dd>Papua, Indonesia</dd></div></dl></div></article>';
 
     if (!$products) return $html . '<p class="cms-product-empty">Produk belum tersedia.</p></div></section>';
 
@@ -427,7 +462,7 @@ function renderProductCatalog(): string {
         . '<button type="button" class="cms-order-modal-close" aria-label="Tutup">&times;</button>'
         . '<form class="cms-order-form">'
         . '<h3 id="cmsOrderModalTitle">Minta Penawaran</h3>'
-        . '<div class="field"><label for="cmsOrderProduct">Komoditas</label><input id="cmsOrderProduct" name="product" type="text" readonly></div>'
+        . '<div class="field"><label for="cmsOrderProduct">Nama komoditas</label><input id="cmsOrderProduct" name="product" type="text" readonly></div>'
         . '<div class="field"><label for="cmsOrderQuantity">Estimasi volume</label><input id="cmsOrderQuantity" name="quantity" type="number" min="0.01" step="any" value="1" required></div>'
         . '<div class="field"><label for="cmsOrderName">Nama Anda</label><input id="cmsOrderName" name="name" type="text" placeholder="Masukkan nama" required></div>'
         . '<div class="field"><label for="cmsOrderPhone">WhatsApp / Nomor HP</label><input id="cmsOrderPhone" name="phone" type="tel" placeholder="08xxxxxxxxxx" required></div>'
@@ -506,9 +541,10 @@ function blogStyles(): string {
         . '.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}'
         . '@media(max-width:980px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}'
         . '@media(max-width:620px){.blog-grid{grid-template-columns:1fr}}'
-        . '.blog-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.94);border:1px solid rgba(13,148,136,.14);box-shadow:0 12px 32px rgba(15,23,42,.06);color:inherit;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}'
+        . '.blog-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:0;border-radius:20px;background:rgba(255,255,255,.94);border:1px solid rgba(13,148,136,.14);box-shadow:0 12px 32px rgba(15,23,42,.06);color:inherit;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}'
         . '.blog-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(13,148,136,.16)}'
         . '.blog-card-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,rgba(13,148,136,.12),rgba(22,163,74,.1))}'
+        . '.blog-card-placeholder{display:grid;width:100%;aspect-ratio:16/9;place-items:center;background:linear-gradient(135deg,#dff7f4,#eef5f7);color:var(--turquoise);font-size:2.4rem}'
         . '.blog-card-body{display:flex;flex:1;flex-direction:column;gap:10px;padding:20px 22px 22px}'
         . '.blog-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--muted);font-size:.8rem}'
         . '.blog-meta i{margin-right:4px;color:var(--turquoise)}'
@@ -545,7 +581,7 @@ function blogStyles(): string {
         . '.article-related h2{margin:0 0 20px;font-size:1.35rem;color:var(--slate)}'
         . '.article-related .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}'
         . '@media(max-width:620px){.article-body{padding:24px 20px;font-size:1rem}.article-related .blog-grid{grid-template-columns:1fr}}'
-        . '.blog-card{border-radius:0;background:var(--paper);border:1px solid var(--line);box-shadow:none;padding:24px;color:var(--ink)}'
+        . '.blog-card{border-radius:0;background:var(--paper);border:1px solid var(--line);box-shadow:none;padding:0;color:var(--ink)}'
         . '.blog-card:hover{box-shadow:var(--shadow)}'
         . '.blog-card>span{padding:0;background:none;color:var(--leaf);font-size:.7rem;letter-spacing:.12em}'
         . '.blog-card h2,.blog-card p{color:var(--forest)}'
@@ -648,11 +684,18 @@ function socialShareScript(): string {
 
 function renderBlogCard(array $post): string {
     $title = e((string)($post['title'] ?? ''));
+    $image = productImageUrlForPage((string)($post['featured_image'] ?? ''));
+    $imageHtml = $image !== ''
+        ? '<img class="blog-card-image" src="' . e($image) . '" alt="' . $title . '" loading="lazy">'
+        : '<div class="blog-card-placeholder" role="img" aria-label="Gambar artikel"><i class="fas fa-image" aria-hidden="true"></i></div>';
     return '<a class="blog-card" href="' . e(postPublicUrl($post)) . '">'
-        . '<span>' . e(postCategoryName($post)) . '</span>'
+        . $imageHtml
+        . '<div class="blog-card-body">'
+        . '<span class="blog-category">' . e(postCategoryName($post)) . '</span>'
         . '<h2>' . $title . '</h2>'
         . '<p>' . e(postExcerpt($post)) . '</p>'
-        . '<strong>Baca artikel <span aria-hidden="true">&rarr;</span></strong>'
+        . '<strong class="blog-read-more">Baca artikel <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>'
+        . '</div>'
         . '</a>';
 }
 
@@ -714,7 +757,7 @@ function renderBlogPostPage(array $post): string {
         . blogStyles() . ($needsShareAssets ? socialShareStyles() : '') . "\n</head>\n<body class=\"catalog-page\">\n"
         . publicCatalogNavigation() . "\n"
         . '<main class="article-section"><div class="container"><article class="article-wrap">'
-        . '<a class="article-back" href="/blog.php"><i class="fas fa-arrow-left"></i>Kembali ke Blog</a>'
+        . '<a class="article-back" href="/blog"><i class="fas fa-arrow-left"></i>Kembali ke Blog</a>'
         . '<header class="article-header">'
         . '<span class="blog-category">' . e(postCategoryName($post)) . '</span>'
         . '<h1>' . e($title) . '</h1>'
@@ -813,7 +856,7 @@ function ensureHomePageMenu(): void {
             'menu_id' => $menuId,
             'parent_id' => 0,
             'title' => 'Beranda',
-            'url' => '/index.php',
+            'url' => '/',
             'type' => 'page',
             'object_id' => (int)$home['id'],
             'order_num' => 1,
@@ -830,7 +873,7 @@ function ensureHomePageMenu(): void {
         }
         update('menu_items', (int)$homeItem['id'], [
             'title' => 'Beranda',
-            'url' => '/index.php',
+            'url' => '/',
             'order_num' => 1,
         ]);
     }
@@ -880,11 +923,11 @@ function seedWebsiteNavigation(): void {
     if (!$menu) return;
     $menuId = (int)$menu['id'];
     $defaults = [
-        ['title' => 'Tentang', 'url' => '/tentang.php'],
-        ['title' => 'Komoditas', 'url' => '/produk.php'],
-        ['title' => 'Proses', 'url' => '/proses.php'],
-        ['title' => 'Blog', 'url' => '/blog.php'],
-        ['title' => 'Kontak', 'url' => '/kontak.php'],
+        ['title' => 'Tentang', 'url' => '/tentang'],
+        ['title' => 'Komoditas', 'url' => '/produk'],
+        ['title' => 'Proses', 'url' => '/proses'],
+        ['title' => 'Blog', 'url' => '/blog'],
+        ['title' => 'Kontak', 'url' => '/kontak'],
     ];
     $items = findWhere('menu_items', fn($item) => (int)($item['menu_id'] ?? 0) === $menuId);
     $order = empty($items) ? 0 : max(array_map(fn($item) => (int)($item['order_num'] ?? 0), $items));

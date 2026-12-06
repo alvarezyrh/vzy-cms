@@ -15,13 +15,25 @@ if (preg_match('#^/(database|config|includes)(/|$)#', $path) || preg_match('#^/u
     exit('Forbidden');
 }
 
-// URL lama halaman statis -> URL baru (.php)
+// URL lama halaman statis -> URL baru (tanpa ekstensi .php)
 if (preg_match('#^/public/home/(index\.html)?$#', $path)) {
-    header('Location: /index.php' . (($q = $_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $q : ''), true, 301);
+    header('Location: /' . (($q = $_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $q : ''), true, 301);
     exit;
 }
 if (preg_match('#^/public/pages/([A-Za-z0-9_-]+)\.html$#', $path, $m)) {
-    header('Location: /' . ($m[1] === 'home' ? 'index' : $m[1]) . '.php', true, 301);
+    header('Location: /' . ($m[1] === 'home' ? '' : $m[1]), true, 301);
+    exit;
+}
+
+// Redirect direct public .php URLs to extensionless URLs.
+if (preg_match('#^/index\.php$#', $path)) {
+    header('Location: /' . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''), true, 301);
+    exit;
+}
+if (preg_match('#^/([A-Za-z0-9_-]+)\.php$#', $path, $m)
+    && ($m[1] === 'tentang' || $m[1] === 'produk' || $m[1] === 'proses' || $m[1] === 'blog' || $m[1] === 'kontak'
+        || is_file($root . '/public/pages/' . $m[1] . '.html'))) {
+    header('Location: /' . $m[1] . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''), true, 301);
     exit;
 }
 
