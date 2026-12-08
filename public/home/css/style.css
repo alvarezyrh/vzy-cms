@@ -50,7 +50,7 @@ button { font: inherit; }
 .button:hover { transform: translateY(-2px); background: #d7ad59; box-shadow: 0 8px 24px rgba(201, 154, 59, .25); }
 .button-outline { border-color: rgba(255,255,255,.55); background: transparent; color: #fff; }
 .button-outline:hover { background: rgba(255,255,255,.12); }
-.nav-wrap { position: sticky; z-index: 20; top: 0; background: rgba(252,254,255,.96); border-bottom: 1px solid rgba(18,59,80,.08); backdrop-filter: blur(14px); }
+.nav-wrap { position: sticky; z-index: 20; top: 0; background: rgba(252,254,255,.58); border-bottom: 1px solid rgba(255,255,255,.45); box-shadow: 0 8px 32px rgba(8,43,61,.10); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); }
 .nav { display: flex; width: min(1240px, calc(100% - 40px)); min-height: 82px; align-items: center; justify-content: space-between; gap: 25px; margin: auto; }
 .nav-logo { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; color: var(--forest); font-size: .83rem; font-weight: 800; letter-spacing: .08em; }
 .nav-logo-mark { width: 112px; height: 62px; border-radius: 0; object-fit: contain; background: transparent; }
@@ -270,7 +270,7 @@ button { font: inherit; }
   .nav { min-height: 72px; }
   .hero { --nav-h: 72px; }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
-  .nav-links { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; padding: 12px 22px 20px; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 12px 20px rgba(18,57,46,.08); }
+  .nav-links { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; padding: 12px 22px 20px; border-bottom: 1px solid rgba(255,255,255,.5); background: rgba(252,254,255,.82); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 12px 20px rgba(18,57,46,.08); }
   .nav-links.open { display: flex; flex-direction: column; gap: 0; }
   .nav-links a { padding: 11px 4px; }
   .language-switch { width: fit-content; margin: 8px 4px 2px; }
