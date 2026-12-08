@@ -64,10 +64,11 @@ button { font: inherit; }
 .language-switch button { min-width: 34px; height: 30px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: .72rem; font-weight: 800; cursor: pointer; }
 .language-switch button.active { background: var(--forest); color: #fff; box-shadow: 0 3px 10px rgba(18,59,80,.16); }
 .nav-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); background: var(--paper); color: var(--forest); font-size: 1.15rem; }
-.hero { position: relative; display: flex; min-height: min(700px, calc(100svh - 82px)); align-items: center; overflow: hidden; background: var(--forest-deep); color: white; }
+.hero { --nav-h: 82px; position: relative; display: flex; min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); align-items: center; overflow: hidden; background: var(--forest-deep); color: white; }
 .hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,27,42,.92) 0%, rgba(8,42,61,.82) 48%, rgba(8,42,61,.27) 100%), url("https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=2000&q=85") center 48%/cover; content: ""; }
 .hero::after { position: absolute; right: -120px; bottom: -240px; width: 620px; height: 620px; border: 1px solid rgba(234,210,154,.16); border-radius: 50%; box-shadow: 0 0 0 48px rgba(234,210,154,.025), 0 0 0 98px rgba(234,210,154,.02); content: ""; animation: hero-orbit 18s ease-in-out infinite alternate; }
-.hero-content { position: relative; z-index: 1; width: 100%; padding: 100px 0; }
+.hero-content { position: relative; z-index: 1; width: 100%; padding: clamp(48px, 8vh, 96px) 0; }
+.hero .container { width: min(1240px, calc(100% - 40px)); }
 .hero-copy { max-width: 720px; }
 .hero .eyebrow { color: var(--gold-light); }
 .hero h1 { margin: 18px 0 22px; font: 500 clamp(3rem, 7vw, 5.65rem)/1.01 var(--serif); letter-spacing: -.045em; }
@@ -155,6 +156,11 @@ button { font: inherit; }
 .footer li a:hover { color: var(--gold-light); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.13); color: rgba(255,255,255,.53); font-size: .76rem; }
 .page-hero { padding: 75px 0 68px; background: linear-gradient(135deg, var(--forest-deep), var(--forest) 62%, var(--leaf)); color: #fff; }
+.page-hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(80px, 12vh, 130px) 0 clamp(70px, 10vh, 110px); background: var(--forest-deep); }
+.page-hero::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6,27,42,.92) 0%, rgba(8,42,61,.8) 55%, rgba(8,42,61,.45) 100%), var(--hero-img, none) center/cover no-repeat; content: ""; }
+.page-hero--tentang { --hero-img: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=80"); }
+.page-hero--proses { --hero-img: url("https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=2000&q=80"); }
+.page-hero--kontak { --hero-img: url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=2000&q=80"); }
 .page-hero .eyebrow { color: var(--gold-light); }
 .page-hero .page-heading h1 { color: #fff; }
 .page-hero .page-heading p { color: rgba(255,255,255,.78); }
@@ -262,6 +268,7 @@ button { font: inherit; }
 
 @media (max-width: 900px) {
   .nav { min-height: 72px; }
+  .hero { --nav-h: 72px; }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav-links { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; padding: 12px 22px 20px; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 12px 20px rgba(18,57,46,.08); }
   .nav-links.open { display: flex; flex-direction: column; gap: 0; }
@@ -286,9 +293,10 @@ button { font: inherit; }
   .nav-logo-mark { width: 92px; height: 52px; }
   .nav-logo { gap: 8px; font-size: .73rem; }
   .section { padding: 67px 0; }
-  .hero { min-height: 670px; min-height: min(760px, calc(100svh - 72px)); }
+  .hero { --nav-h: 72px; }
   .hero::before { background-position: 57% center; }
-  .hero-content { padding: 70px 0; }
+  .hero-content { padding: 48px 0; }
+  .hero .container { width: calc(100% - 28px); }
   .hero h1 { font-size: clamp(2.75rem, 13vw, 4.2rem); }
   .hero-note { align-items: flex-start; line-height: 1.45; }
   .hero-note span { flex: 0 0 25px; margin-top: 9px; }
